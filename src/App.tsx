@@ -4,6 +4,7 @@ import HomePage from "./features/homes/HomePage";
 import AppointmentPage from "./features/appointments/AppointmentPage";
 import VideoVisitPage from "./features/appointments/VideoVisitPage";
 import PreCheckInPage from "./features/appointments/PreCheckInPage";
+import MessagesPage from "./features/messages/MessagesPage";
 
 function App() {
   return (
@@ -24,6 +25,7 @@ function App() {
             element={<VideoVisitPage />}
           />
           <Route path="/patient-portal/check-in" element={<PreCheckInPage />} />
+          <Route path="/patient-portal/messages" element={<MessagesPage />} />
           <Route path="/patient-portal/*" element={null} />
           <Route
             path="*"
