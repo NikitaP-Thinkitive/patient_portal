@@ -1,4 +1,4 @@
-import { Box, type SxProps, type Theme } from '@mui/material';
+import { Box, type SxProps, type Theme } from "@mui/material";
 
 interface MrnChipProps {
   mrn: string;
@@ -13,13 +13,13 @@ export const MrnChip = ({ mrn, sx }: MrnChipProps) => (
     sx={[
       {
         px: 0.75,
-        py: '1px',
-        borderRadius: '999px',
-        bgcolor: '#EEF6FF',
-        color: 'primary.main',
+        py: "1px",
+        borderRadius: "999px",
+        bgcolor: "#EEF6FF",
+        color: "primary.main",
         fontSize: 11,
         fontWeight: 600,
-        whiteSpace: 'nowrap',
+        whiteSpace: "nowrap",
       },
       ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
     ]}

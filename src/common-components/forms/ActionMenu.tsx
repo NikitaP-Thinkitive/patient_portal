@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type ReactNode } from "react";
 
 import {
   IconButton,
@@ -7,9 +7,9 @@ import {
   ListItemIcon,
   ListItemText,
   ListSubheader,
-} from '@mui/material';
+} from "@mui/material";
 
-import MoreVertIcon from '@mui/icons-material/MoreVert';
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 
 export interface ActionMenuItem {
   id: string;
@@ -31,7 +31,7 @@ export interface CommonActionMenuProps {
 export const ActionMenu = ({
   items,
   onAction,
-  ariaLabel = 'Open actions menu',
+  ariaLabel = "Open actions menu",
   fontSize,
   title,
 }: CommonActionMenuProps) => {
@@ -58,16 +58,16 @@ export const ActionMenu = ({
         size="small"
         onClick={handleOpen}
         aria-label={ariaLabel}
-        aria-controls={open ? 'common-action-menu' : undefined}
+        aria-controls={open ? "common-action-menu" : undefined}
         aria-haspopup="true"
-        aria-expanded={open ? 'true' : undefined}
+        aria-expanded={open ? "true" : undefined}
         sx={{
           width: 26,
           height: 28,
           p: 0.25,
-          color: '#344054',
+          color: "#344054",
           borderRadius: 1,
-          '& .MuiSvgIcon-root': { fontSize: 18 },
+          "& .MuiSvgIcon-root": { fontSize: 18 },
         }}
       >
         <MoreVertIcon />
@@ -79,19 +79,19 @@ export const ActionMenu = ({
         open={open}
         onClose={handleClose}
         anchorOrigin={{
-          vertical: 'bottom',
-          horizontal: 'right',
+          vertical: "bottom",
+          horizontal: "right",
         }}
         transformOrigin={{
-          vertical: 'top',
-          horizontal: 'right',
+          vertical: "top",
+          horizontal: "right",
         }}
         slotProps={{
           paper: {
             sx: {
               minWidth: title ? 212 : 210,
               borderRadius: 2,
-              boxShadow: '0px 4px 16px rgba(0,0,0,0.12)',
+              boxShadow: "0px 4px 16px rgba(0,0,0,0.12)",
             },
           },
         }}
@@ -101,9 +101,9 @@ export const ActionMenu = ({
             sx={{
               px: 1.5,
               fontSize: 11,
-              lineHeight: '28px',
+              lineHeight: "28px",
               letterSpacing: 0.5,
-              textTransform: 'uppercase',
+              textTransform: "uppercase",
             }}
           >
             {title}
@@ -118,10 +118,13 @@ export const ActionMenu = ({
             sx={{
               py: 1,
               px: 2,
-              ...(title && { pl: 4, '& .MuiListItemText-primary': { fontWeight: 600 } }),
-              color: item.danger ? 'error.main' : 'text.primary',
-              '&:hover': {
-                backgroundColor: item.danger ? 'error.lighter' : 'action.hover',
+              ...(title && {
+                pl: 4,
+                "& .MuiListItemText-primary": { fontWeight: 600 },
+              }),
+              color: item.danger ? "error.main" : "text.primary",
+              "&:hover": {
+                backgroundColor: item.danger ? "error.lighter" : "action.hover",
               },
             }}
           >
@@ -129,14 +132,17 @@ export const ActionMenu = ({
               <ListItemIcon
                 sx={{
                   minWidth: 34,
-                  color: item.danger ? 'error.main' : 'text.secondary',
+                  color: item.danger ? "error.main" : "text.secondary",
                 }}
               >
                 {item.icon}
               </ListItemIcon>
             )}
 
-            <ListItemText primary={item.label} slotProps={{ primary: { sx: { fontSize } } }} />
+            <ListItemText
+              primary={item.label}
+              slotProps={{ primary: { sx: { fontSize } } }}
+            />
           </MenuItem>
         ))}
       </Menu>

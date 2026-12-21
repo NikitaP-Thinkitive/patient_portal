@@ -1,7 +1,7 @@
-import { Avatar as MuiAvatar } from '@mui/material';
+import { Avatar as MuiAvatar } from "@mui/material";
 
 // Background colours used when a colorSeed is given (same seed, same colour)
-const SEED_COLORS = ['#3F66AF', '#177E89', '#AF1685', '#2D4B7D'];
+const SEED_COLORS = ["#3F66AF", "#177E89", "#AF1685", "#2D4B7D"];
 
 const getSeedColor = (seed: string) => {
   const total = [...seed].reduce((sum, char) => sum + char.charCodeAt(0), 0);
@@ -12,8 +12,8 @@ export interface AvatarProps {
   src?: string;
   name?: string;
   alt?: string;
-  size?: 'small' | 'medium' | 'large' | number;
-  variant?: 'circular' | 'rounded' | 'square';
+  size?: "small" | "medium" | "large" | number;
+  variant?: "circular" | "rounded" | "square";
   bgColor?: string;
   textColor?: string;
   fontSize?: number;
@@ -23,34 +23,37 @@ export interface AvatarProps {
 
 export const Avatar = ({
   src,
-  name = '',
+  name = "",
   alt,
-  size = 'medium',
-  variant = 'circular',
-  bgColor = '#E8EFFA',
-  textColor = '#2457A6',
+  size = "medium",
+  variant = "circular",
+  bgColor = "#E8EFFA",
+  textColor = "#2457A6",
   fontSize,
   colorSeed,
   onClick,
 }: AvatarProps) => {
   const getInitials = (value: string) => {
-    const ignoredPrefixes = ['dr', 'mr', 'mrs', 'ms', 'miss', 'prof'];
+    const ignoredPrefixes = ["dr", "mr", "mrs", "ms", "miss", "prof"];
 
     const words = value
       .trim()
-      .replace(/\./g, '')
+      .replace(/\./g, "")
       .split(/\s+/)
       .filter(Boolean)
-      .filter((word, index) => !(index === 0 && ignoredPrefixes.includes(word.toLowerCase())));
+      .filter(
+        (word, index) =>
+          !(index === 0 && ignoredPrefixes.includes(word.toLowerCase())),
+      );
 
     return words
       .slice(0, 2)
       .map((word) => word[0].toUpperCase())
-      .join('');
+      .join("");
   };
 
   const avatarSize =
-    typeof size === 'number'
+    typeof size === "number"
       ? size
       : {
           small: 32,
@@ -61,7 +64,7 @@ export const Avatar = ({
   return (
     <MuiAvatar
       src={src}
-      alt={alt || name || 'User avatar'}
+      alt={alt || name || "User avatar"}
       onClick={onClick}
       sx={{
         width: avatarSize,
@@ -69,8 +72,8 @@ export const Avatar = ({
         fontSize: fontSize ?? avatarSize * 0.38,
         fontWeight: 600,
         backgroundColor: colorSeed ? getSeedColor(colorSeed) : bgColor,
-        color: colorSeed ? '#FFFFFF' : textColor,
-        cursor: onClick ? 'pointer' : 'default',
+        color: colorSeed ? "#FFFFFF" : textColor,
+        cursor: onClick ? "pointer" : "default",
         flexShrink: 0,
       }}
       variant={variant}

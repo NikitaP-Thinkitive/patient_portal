@@ -1,12 +1,12 @@
-import Button, { type ButtonProps } from '@mui/material/Button';
+import Button, { type ButtonProps } from "@mui/material/Button";
 
 export const Buttons = ({
   children,
-  variant = 'contained',
+  variant = "contained",
   startIcon,
   endIcon,
-  size = 'medium',
-  type = 'button',
+  size = "medium",
+  type = "button",
   ...props
 }: ButtonProps) => {
   return (

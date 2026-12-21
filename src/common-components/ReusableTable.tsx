@@ -1,4 +1,4 @@
-import { useState, type ReactNode, type MouseEvent } from 'react';
+import { useState, type ReactNode, type MouseEvent } from "react";
 
 import {
   Alert,
@@ -16,12 +16,12 @@ import {
   TableHead,
   TableRow,
   Typography,
-} from '@mui/material';
-import { FilterFunnelIcon } from './FilterFunnelIcon';
-import type { SxProps, Theme } from '@mui/material/styles';
-import type { SystemStyleObject } from '@mui/system';
+} from "@mui/material";
+import { FilterFunnelIcon } from "./FilterFunnelIcon";
+import type { SxProps, Theme } from "@mui/material/styles";
+import type { SystemStyleObject } from "@mui/system";
 
-import { Pagination } from './Pagination';
+import { Pagination } from "./Pagination";
 
 export interface TableFilterOption {
   label: string;
@@ -33,7 +33,7 @@ export interface TableColumn<T> {
   id: string;
   label: string;
   width?: string | number;
-  align?: 'left' | 'center' | 'right';
+  align?: "left" | "center" | "right";
   /** Also line the header text up with `align` (off by default, so other tables look the same) */
   alignHeader?: boolean;
   render?: (row: T) => ReactNode;
@@ -44,7 +44,7 @@ export interface TableColumn<T> {
   /** Something small shown before the header text, e.g. a coloured dot */
   headerPrefix?: ReactNode;
   /** Keeps the column in place while the others scroll sideways. Needs a pixel `width` */
-  sticky?: 'left' | 'right';
+  sticky?: "left" | "right";
 }
 
 const CHECKBOX_WIDTH = 48;
@@ -59,26 +59,28 @@ function getStickySx<T>(
   if (!side) return null;
 
   const sameSide = columns.filter((item) => item.sticky === side);
-  if (side === 'right') sameSide.reverse();
+  if (side === "right") sameSide.reverse();
   const index = sameSide.indexOf(column);
 
   const offset = sameSide
     .slice(0, index)
     .reduce(
       (total, item) => total + parseFloat(String(item.width ?? 0)),
-      side === 'left' && showSelection ? CHECKBOX_WIDTH : 0,
+      side === "left" && showSelection ? CHECKBOX_WIDTH : 0,
     );
-  const shadowX = side === 'left' ? 6 : -6;
+  const shadowX = side === "left" ? 6 : -6;
 
   return {
-    position: 'sticky',
+    position: "sticky",
     [side]: offset,
     width: column.width,
     minWidth: column.width,
     maxWidth: column.width,
     // Only the column next to the scrolling area casts a shadow
     boxShadow:
-      index === sameSide.length - 1 ? `${shadowX}px 0 8px -6px rgba(24,43,70,0.18)` : 'none',
+      index === sameSide.length - 1
+        ? `${shadowX}px 0 8px -6px rgba(24,43,70,0.18)`
+        : "none",
   };
 }
 
@@ -105,7 +107,7 @@ interface ReusableTableProps<T> {
   error?: string | null;
   emptyMessage?: string;
 
-  onSortChange?: (columnId: string, direction: 'asc' | 'desc') => void;
+  onSortChange?: (columnId: string, direction: "asc" | "desc") => void;
 
   onFilterChange?: (columnId: string, selectedValues: string[]) => void;
   showFooter?: boolean;
@@ -131,10 +133,10 @@ export function ReusableTable<T>({
   showSelection = true,
   selectedIds,
   onSelectedIdsChange,
-  recordLabel = 'records',
+  recordLabel = "records",
   isLoading = false,
   error = null,
-  emptyMessage = 'No records available',
+  emptyMessage = "No records available",
   onSortChange,
   onFilterChange,
   showFooter = true,
@@ -155,17 +157,22 @@ export function ReusableTable<T>({
 
   const [sortColumn, setSortColumn] = useState<string | null>(null);
 
-  const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+  const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
 
-  const [selectedFilters, setSelectedFilters] = useState<Record<string, string[]>>({});
+  const [selectedFilters, setSelectedFilters] = useState<
+    Record<string, string[]>
+  >({});
 
   const [filterAnchor, setFilterAnchor] = useState<HTMLElement | null>(null);
 
-  const [activeFilterColumn, setActiveFilterColumn] = useState<TableColumn<T> | null>(null);
+  const [activeFilterColumn, setActiveFilterColumn] =
+    useState<TableColumn<T> | null>(null);
 
   const pageIds = rows.map(getRowId);
 
-  const allSelected = pageIds.length > 0 && pageIds.every((id) => internalSelectedIds.includes(id));
+  const allSelected =
+    pageIds.length > 0 &&
+    pageIds.every((id) => internalSelectedIds.includes(id));
 
   const someSelected = pageIds.some((id) => internalSelectedIds.includes(id));
 
@@ -173,8 +180,8 @@ export function ReusableTable<T>({
 
   // With a fixed left column, the checkbox column has to stay fixed as well
   const checkboxSx =
-    showSelection && columns.some((column) => column.sticky === 'left')
-      ? ({ position: 'sticky', left: 0, width: CHECKBOX_WIDTH } as const)
+    showSelection && columns.some((column) => column.sticky === "left")
+      ? ({ position: "sticky", left: 0, width: CHECKBOX_WIDTH } as const)
       : null;
 
   const toggleAll = () => {
@@ -187,17 +194,22 @@ export function ReusableTable<T>({
 
   const toggleRow = (id: string) => {
     setInternalSelectedIds((previous) =>
-      previous.includes(id) ? previous.filter((item) => item !== id) : [...previous, id],
+      previous.includes(id)
+        ? previous.filter((item) => item !== id)
+        : [...previous, id],
     );
   };
 
-  const handleSort = (columnId: string, direction: 'asc' | 'desc') => {
+  const handleSort = (columnId: string, direction: "asc" | "desc") => {
     setSortColumn(columnId);
     setSortDirection(direction);
 
     onSortChange?.(columnId, direction);
   };
-  const handleFilterOpen = (event: MouseEvent<HTMLElement>, column: TableColumn<T>) => {
+  const handleFilterOpen = (
+    event: MouseEvent<HTMLElement>,
+    column: TableColumn<T>,
+  ) => {
     setFilterAnchor(event.currentTarget);
     setActiveFilterColumn(column);
   };
@@ -242,29 +254,29 @@ export function ReusableTable<T>({
   return (
     <Box
       sx={{
-        width: '100%',
+        width: "100%",
         minWidth: 0,
-        height: fillHeight ? '100%' : undefined,
-        minHeight: compact ? 0 : fillHeight ? 0 : 'calc(100vh - 220px)',
-        flex: compact ? '0 0 auto' : fillHeight ? '1 1 0%' : undefined,
-        display: 'flex',
-        flexDirection: 'column',
+        height: fillHeight ? "100%" : undefined,
+        minHeight: compact ? 0 : fillHeight ? 0 : "calc(100vh - 220px)",
+        flex: compact ? "0 0 auto" : fillHeight ? "1 1 0%" : undefined,
+        display: "flex",
+        flexDirection: "column",
       }}
     >
       <TableContainer
         component={Paper}
         elevation={0}
         sx={{
-          width: '100%',
-          border: 'none',
+          width: "100%",
+          border: "none",
           borderRadius: 0,
-          boxShadow: 'none',
-          overflowX: 'auto',
-          backgroundColor: '#FFFFFF',
-          display: 'flex',
-          flexDirection: 'column',
+          boxShadow: "none",
+          overflowX: "auto",
+          backgroundColor: "#FFFFFF",
+          display: "flex",
+          flexDirection: "column",
           flex: 1,
-          ...(fillHeight ? { height: '100%', minHeight: 0 } : {}),
+          ...(fillHeight ? { height: "100%", minHeight: 0 } : {}),
           ...containerSx,
         }}
       >
@@ -272,8 +284,8 @@ export function ReusableTable<T>({
           aria-label={title}
           sx={{
             minWidth: compact ? 0 : 1100,
-            width: '100%',
-            borderCollapse: 'separate',
+            width: "100%",
+            borderCollapse: "separate",
             borderSpacing: 0,
             ...tableSx,
           }}
@@ -281,26 +293,26 @@ export function ReusableTable<T>({
           <TableHead>
             <TableRow
               sx={{
-                backgroundColor: '#F8F9FB',
+                backgroundColor: "#F8F9FB",
 
-                '& th': {
+                "& th": {
                   height: headerHeight,
-                  boxSizing: 'border-box',
-                  borderBottom: '1px solid #E5E7EB',
-                  color: '#475467',
-                  fontSize: '12px',
+                  boxSizing: "border-box",
+                  borderBottom: "1px solid #E5E7EB",
+                  color: "#475467",
+                  fontSize: "12px",
                   fontWeight: 600,
-                  whiteSpace: 'nowrap',
+                  whiteSpace: "nowrap",
                   py: 0.75,
                   px: 1.25,
                 },
-                '& td': {
-                  borderBottom: '1px solid #EAECF0',
+                "& td": {
+                  borderBottom: "1px solid #EAECF0",
                   px: 1,
                   py: 0.5,
-                  color: '#344054',
+                  color: "#344054",
                   fontSize: 13.5,
-                  verticalAlign: 'middle',
+                  verticalAlign: "middle",
                 },
                 height: headerHeight,
               }}
@@ -308,7 +320,11 @@ export function ReusableTable<T>({
               {showSelection && (
                 <TableCell
                   padding="checkbox"
-                  sx={checkboxSx ? { ...checkboxSx, zIndex: 3, backgroundColor: '#F8F9FB' } : {}}
+                  sx={
+                    checkboxSx
+                      ? { ...checkboxSx, zIndex: 3, backgroundColor: "#F8F9FB" }
+                      : {}
+                  }
                 >
                   <Checkbox
                     size="small"
@@ -318,7 +334,7 @@ export function ReusableTable<T>({
                     disabled={isLoading || !!error || rows.length === 0}
                     sx={{
                       p: 0.25,
-                      '& .MuiSvgIcon-root': {
+                      "& .MuiSvgIcon-root": {
                         fontSize: 16,
                       },
                     }}
@@ -329,42 +345,47 @@ export function ReusableTable<T>({
               {columns.map((column) => {
                 const hasActiveFilter =
                   selectedFilters[column.id] !== undefined &&
-                  selectedFilters[column.id].length < (column.filterOptions?.length ?? 0);
+                  selectedFilters[column.id].length <
+                    (column.filterOptions?.length ?? 0);
 
                 const stickySx = getStickySx(columns, column, showSelection);
 
                 return (
                   <TableCell
                     key={column.id}
-                    align={column.align || 'left'}
+                    align={column.align || "left"}
                     sx={{
                       width: column.width,
-                      ...(stickySx && { ...stickySx, zIndex: 3, backgroundColor: '#F8F9FB' }),
+                      ...(stickySx && {
+                        ...stickySx,
+                        zIndex: 3,
+                        backgroundColor: "#F8F9FB",
+                      }),
                     }}
                   >
                     <Box
                       sx={{
-                        display: 'flex',
-                        alignItems: 'center',
+                        display: "flex",
+                        alignItems: "center",
                         ...(column.alignHeader && {
                           justifyContent:
-                            column.align === 'right'
-                              ? 'flex-end'
-                              : column.align === 'center'
-                                ? 'center'
-                                : 'flex-start',
+                            column.align === "right"
+                              ? "flex-end"
+                              : column.align === "center"
+                                ? "center"
+                                : "flex-start",
                         }),
                         gap: 0.25,
-                        whiteSpace: 'nowrap',
+                        whiteSpace: "nowrap",
                       }}
                     >
                       {column.headerPrefix}
                       <Typography
                         component="span"
                         sx={{
-                          fontSize: '13.5px',
+                          fontSize: "13.5px",
                           fontWeight: 600,
-                          color: '#475467',
+                          color: "#475467",
                         }}
                       >
                         {column.label}
@@ -373,10 +394,10 @@ export function ReusableTable<T>({
                       {column.sortable && (
                         <Box
                           sx={{
-                            display: 'flex',
-                            flexDirection: 'column',
-                            alignItems: 'center',
-                            justifyContent: 'center',
+                            display: "flex",
+                            flexDirection: "column",
+                            alignItems: "center",
+                            justifyContent: "center",
                             width: 9,
                             height: 12,
                             flexShrink: 0,
@@ -387,7 +408,7 @@ export function ReusableTable<T>({
                             component="button"
                             type="button"
                             aria-label={`Sort ${column.label} ascending`}
-                            onClick={() => handleSort(column.id, 'asc')}
+                            onClick={() => handleSort(column.id, "asc")}
                             disabled={isLoading || !!error}
                             sx={{
                               width: 9,
@@ -396,18 +417,19 @@ export function ReusableTable<T>({
                               p: 0,
                               m: 0,
                               border: 0,
-                              background: 'transparent',
+                              background: "transparent",
                               color:
-                                sortColumn === column.id && sortDirection === 'asc'
-                                  ? '#426BB5'
-                                  : '#98A2B3',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
+                                sortColumn === column.id &&
+                                sortDirection === "asc"
+                                  ? "#426BB5"
+                                  : "#98A2B3",
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
                               lineHeight: 1,
-                              '&:disabled': {
-                                cursor: 'default',
+                              "&:disabled": {
+                                cursor: "default",
                                 opacity: 0.5,
                               },
                             }}
@@ -417,9 +439,9 @@ export function ReusableTable<T>({
                               sx={{
                                 width: 4,
                                 height: 4,
-                                borderTop: '1.5px solid currentColor',
-                                borderLeft: '1.5px solid currentColor',
-                                transform: 'translateY(2px) rotate(45deg)',
+                                borderTop: "1.5px solid currentColor",
+                                borderLeft: "1.5px solid currentColor",
+                                transform: "translateY(2px) rotate(45deg)",
                               }}
                             />
                           </Box>
@@ -428,7 +450,7 @@ export function ReusableTable<T>({
                             component="button"
                             type="button"
                             aria-label={`Sort ${column.label} descending`}
-                            onClick={() => handleSort(column.id, 'desc')}
+                            onClick={() => handleSort(column.id, "desc")}
                             disabled={isLoading || !!error}
                             sx={{
                               width: 9,
@@ -437,18 +459,19 @@ export function ReusableTable<T>({
                               p: 0,
                               m: 0,
                               border: 0,
-                              background: 'transparent',
+                              background: "transparent",
                               color:
-                                sortColumn === column.id && sortDirection === 'desc'
-                                  ? '#426BB5'
-                                  : '#98A2B3',
-                              cursor: 'pointer',
-                              display: 'flex',
-                              alignItems: 'center',
-                              justifyContent: 'center',
+                                sortColumn === column.id &&
+                                sortDirection === "desc"
+                                  ? "#426BB5"
+                                  : "#98A2B3",
+                              cursor: "pointer",
+                              display: "flex",
+                              alignItems: "center",
+                              justifyContent: "center",
                               lineHeight: 1,
-                              '&:disabled': {
-                                cursor: 'default',
+                              "&:disabled": {
+                                cursor: "default",
                                 opacity: 0.5,
                               },
                             }}
@@ -458,9 +481,9 @@ export function ReusableTable<T>({
                               sx={{
                                 width: 4,
                                 height: 4,
-                                borderBottom: '1.5px solid currentColor',
-                                borderRight: '1.5px solid currentColor',
-                                transform: 'translateY(-2px) rotate(45deg)',
+                                borderBottom: "1.5px solid currentColor",
+                                borderRight: "1.5px solid currentColor",
+                                transform: "translateY(-2px) rotate(45deg)",
                               }}
                             />
                           </Box>
@@ -475,11 +498,14 @@ export function ReusableTable<T>({
                           disabled={isLoading || !!error}
                           sx={{
                             p: 0.125,
-                            color: hasActiveFilter ? '#426BB5' : '#98A2B3',
+                            color: hasActiveFilter ? "#426BB5" : "#98A2B3",
                           }}
                         >
                           <FilterFunnelIcon
-                            sx={{ fontSize: 12, color: hasActiveFilter ? '#426BB5' : '#344054' }}
+                            sx={{
+                              fontSize: 12,
+                              color: hasActiveFilter ? "#426BB5" : "#344054",
+                            }}
                           />
                         </IconButton>
                       )}
@@ -496,15 +522,15 @@ export function ReusableTable<T>({
                 <TableCell colSpan={totalColumns} align="center" sx={{ py: 5 }}>
                   <Box
                     sx={{
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
                       gap: 1,
                     }}
                   >
                     <CircularProgress size={26} />
 
-                    <Typography sx={{ color: '#667085', fontSize: 13 }}>
+                    <Typography sx={{ color: "#667085", fontSize: 13 }}>
                       Loading records...
                     </Typography>
                   </Box>
@@ -523,7 +549,7 @@ export function ReusableTable<T>({
                   align="center"
                   sx={{
                     py: 5,
-                    color: '#667085',
+                    color: "#667085",
                     fontSize: 13,
                   }}
                 >
@@ -537,7 +563,7 @@ export function ReusableTable<T>({
                   align="center"
                   sx={{
                     py: 5,
-                    color: '#667085',
+                    color: "#667085",
                     fontSize: 13,
                   }}
                 >
@@ -557,27 +583,27 @@ export function ReusableTable<T>({
                     sx={{
                       height: rowHeight,
 
-                      '& td': {
+                      "& td": {
                         height: rowHeight,
-                        boxSizing: 'border-box',
-                        borderBottom: '1px solid #EAECF0',
+                        boxSizing: "border-box",
+                        borderBottom: "1px solid #EAECF0",
                         px: 1.25,
                         py: 0.75,
-                        color: '#344054',
-                        fontSize: '12px',
-                        verticalAlign: 'middle',
+                        color: "#344054",
+                        fontSize: "12px",
+                        verticalAlign: "middle",
                       },
 
-                      '&:hover': {
-                        backgroundColor: '#F8FAFC',
+                      "&:hover": {
+                        backgroundColor: "#F8FAFC",
                       },
 
-                      '&.Mui-selected': {
-                        backgroundColor: '#EFF6FF',
+                      "&.Mui-selected": {
+                        backgroundColor: "#EFF6FF",
                       },
 
-                      '&.Mui-selected:hover': {
-                        backgroundColor: '#DBEAFE',
+                      "&.Mui-selected:hover": {
+                        backgroundColor: "#DBEAFE",
                       },
                     }}
                   >
@@ -589,7 +615,9 @@ export function ReusableTable<T>({
                             ? {
                                 ...checkboxSx,
                                 zIndex: 1,
-                                backgroundColor: selected ? '#EFF6FF' : '#FFFFFF',
+                                backgroundColor: selected
+                                  ? "#EFF6FF"
+                                  : "#FFFFFF",
                               }
                             : {}
                         }
@@ -600,7 +628,7 @@ export function ReusableTable<T>({
                           onChange={() => toggleRow(id)}
                           sx={{
                             p: 0.25,
-                            '& .MuiSvgIcon-root': {
+                            "& .MuiSvgIcon-root": {
                               fontSize: 16,
                             },
                           }}
@@ -609,29 +637,42 @@ export function ReusableTable<T>({
                     )}
 
                     {columns.map((column) => {
-                      const stickySx = getStickySx(columns, column, showSelection);
+                      const stickySx = getStickySx(
+                        columns,
+                        column,
+                        showSelection,
+                      );
 
                       return (
                         <TableCell
                           key={column.id}
-                          align={column.align || 'left'}
+                          align={column.align || "left"}
                           sx={{
-                            fontSize: '13.5px',
-                            color: '#344054',
+                            fontSize: "13.5px",
+                            color: "#344054",
                             // A fixed cell needs a solid colour so scrolled text does not show through
                             ...(stickySx && {
                               ...stickySx,
                               zIndex: 1,
-                              backgroundColor: selected && showSelection ? '#EFF6FF' : '#FFFFFF',
-                              '.MuiTableRow-hover:hover &': {
-                                backgroundColor: selected && showSelection ? '#DBEAFE' : '#F8FAFC',
+                              backgroundColor:
+                                selected && showSelection
+                                  ? "#EFF6FF"
+                                  : "#FFFFFF",
+                              ".MuiTableRow-hover:hover &": {
+                                backgroundColor:
+                                  selected && showSelection
+                                    ? "#DBEAFE"
+                                    : "#F8FAFC",
                               },
                             }),
                           }}
                         >
                           {column.render
                             ? column.render(row)
-                            : String((row as Record<string, unknown>)[column.id] ?? '—')}
+                            : String(
+                                (row as Record<string, unknown>)[column.id] ??
+                                  "—",
+                              )}
                         </TableCell>
                       );
                     })}
@@ -647,12 +688,12 @@ export function ReusableTable<T>({
           anchorEl={filterAnchor}
           onClose={handleFilterClose}
           anchorOrigin={{
-            vertical: 'bottom',
-            horizontal: 'left',
+            vertical: "bottom",
+            horizontal: "left",
           }}
           transformOrigin={{
-            vertical: 'top',
-            horizontal: 'left',
+            vertical: "top",
+            horizontal: "left",
           }}
           slotProps={{
             paper: {
@@ -660,9 +701,9 @@ export function ReusableTable<T>({
                 width: 200,
                 p: 1.5,
                 mt: 0.5,
-                border: '1px solid #E4E7EC',
-                borderRadius: '8px',
-                boxShadow: '0px 4px 16px rgba(16,24,40,0.12)',
+                border: "1px solid #E4E7EC",
+                borderRadius: "8px",
+                boxShadow: "0px 4px 16px rgba(16,24,40,0.12)",
               },
             },
           }}
@@ -671,9 +712,9 @@ export function ReusableTable<T>({
             <Box>
               <Typography
                 sx={{
-                  fontSize: '13.5px',
+                  fontSize: "13.5px",
                   fontWeight: 600,
-                  color: '#667085',
+                  color: "#667085",
                   mb: 1,
                 }}
               >
@@ -681,9 +722,12 @@ export function ReusableTable<T>({
               </Typography>
 
               {(activeFilterColumn.filterOptions ?? []).map((option) => {
-                const allValues = activeFilterColumn.filterOptions?.map((item) => item.value) ?? [];
+                const allValues =
+                  activeFilterColumn.filterOptions?.map((item) => item.value) ??
+                  [];
 
-                const values = selectedFilters[activeFilterColumn.id] ?? allValues;
+                const values =
+                  selectedFilters[activeFilterColumn.id] ?? allValues;
 
                 const checked = values.includes(option.value);
 
@@ -691,27 +735,29 @@ export function ReusableTable<T>({
                   <Box
                     key={option.value}
                     sx={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "space-between",
                       minHeight: 26,
                     }}
                   >
                     <Box
                       sx={{
-                        display: 'flex',
-                        alignItems: 'center',
+                        display: "flex",
+                        alignItems: "center",
                       }}
                     >
                       <Checkbox
                         size="small"
                         checked={checked}
-                        onChange={() => handleFilterToggle(activeFilterColumn, option.value)}
+                        onChange={() =>
+                          handleFilterToggle(activeFilterColumn, option.value)
+                        }
                         sx={{
                           p: 0.5,
                           mr: 0.5,
 
-                          '& .MuiSvgIcon-root': {
+                          "& .MuiSvgIcon-root": {
                             fontSize: 18,
                           },
                         }}
@@ -719,8 +765,8 @@ export function ReusableTable<T>({
 
                       <Typography
                         sx={{
-                          fontSize: '13.5px',
-                          color: '#344054',
+                          fontSize: "13.5px",
+                          color: "#344054",
                         }}
                       >
                         {option.label}
@@ -730,8 +776,8 @@ export function ReusableTable<T>({
                     {option.count !== undefined && (
                       <Typography
                         sx={{
-                          fontSize: '13.5px',
-                          color: '#667085',
+                          fontSize: "13.5px",
+                          color: "#667085",
                         }}
                       >
                         {option.count}
@@ -743,21 +789,21 @@ export function ReusableTable<T>({
 
               <Box
                 sx={{
-                  display: 'flex',
-                  justifyContent: 'flex-end',
+                  display: "flex",
+                  justifyContent: "flex-end",
                   mt: 1,
                   pt: 1,
-                  borderTop: '1px solid #EAECF0',
+                  borderTop: "1px solid #EAECF0",
                 }}
               >
                 <Button
                   size="small"
                   onClick={() => handleSelectAll(activeFilterColumn)}
                   sx={{
-                    textTransform: 'none',
-                    fontSize: '13.5px',
+                    textTransform: "none",
+                    fontSize: "13.5px",
                     fontWeight: 600,
-                    minWidth: 'auto',
+                    minWidth: "auto",
                     p: 0,
                   }}
                 >
@@ -770,26 +816,26 @@ export function ReusableTable<T>({
         {showFooter && (
           <Box
             sx={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'nowrap',
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              flexWrap: "nowrap",
               gap: 1,
               px: 1.5,
               py: 0.25,
               minHeight: 36,
-              boxSizing: 'border-box',
-              borderTop: '1px solid #DCE2EA',
-              backgroundColor: '#FFFFFF',
-              mt: 'auto',
+              boxSizing: "border-box",
+              borderTop: "1px solid #DCE2EA",
+              backgroundColor: "#FFFFFF",
+              mt: "auto",
               flexShrink: 0,
             }}
           >
             <Typography
               sx={{
-                fontSize: '13px',
-                color: '#667085',
-                whiteSpace: 'nowrap',
+                fontSize: "13px",
+                color: "#667085",
+                whiteSpace: "nowrap",
               }}
             >
               Showing {firstRecord}–{lastRecord} of {totalCount} {recordLabel}

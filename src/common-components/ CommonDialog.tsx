@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react';
-import type { Theme } from '@mui/material';
-import type { SystemStyleObject } from '@mui/system';
+import type { ReactNode } from "react";
+import type { Theme } from "@mui/material";
+import type { SystemStyleObject } from "@mui/system";
 
 import {
   Dialog,
@@ -10,9 +10,9 @@ import {
   IconButton,
   Typography,
   Box,
-} from '@mui/material';
+} from "@mui/material";
 
-import CloseIcon from '@mui/icons-material/Close';
+import CloseIcon from "@mui/icons-material/Close";
 
 export interface CommonDialogProps {
   open: boolean;
@@ -21,7 +21,7 @@ export interface CommonDialogProps {
   description?: ReactNode;
   children: ReactNode;
   actions?: ReactNode;
-  maxWidth?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  maxWidth?: "xs" | "sm" | "md" | "lg" | "xl";
   fullWidth?: boolean;
   paperSx?: SystemStyleObject<Theme>;
   titleSx?: SystemStyleObject<Theme>;
@@ -39,7 +39,7 @@ export const CommonDialog = ({
   description,
   children,
   actions,
-  maxWidth = 'sm',
+  maxWidth = "sm",
   fullWidth = true,
   paperSx,
   titleSx,
@@ -55,7 +55,7 @@ export const CommonDialog = ({
       maxWidth={maxWidth}
       fullWidth={fullWidth}
       aria-labelledby="common-dialog-title"
-      aria-describedby={description ? 'common-dialog-description' : undefined}
+      aria-describedby={description ? "common-dialog-description" : undefined}
       slotProps={{
         paper: {
           sx: {
@@ -69,9 +69,9 @@ export const CommonDialog = ({
       <DialogTitle
         id="common-dialog-title"
         sx={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
           px: 2,
           pt: 2,
           pb: 1,
@@ -79,12 +79,12 @@ export const CommonDialog = ({
         }}
       >
         <Box sx={{ flex: 1, minWidth: 0 }}>
-          {typeof title === 'string' ? (
+          {typeof title === "string" ? (
             <Typography
               sx={{
                 fontSize: 18,
                 fontWeight: 600,
-                color: '#202124',
+                color: "#202124",
               }}
             >
               {title}
@@ -98,7 +98,7 @@ export const CommonDialog = ({
               id="common-dialog-description"
               sx={{
                 fontSize: 13,
-                color: '#667085',
+                color: "#667085",
                 mt: 0.5,
               }}
             >
@@ -112,11 +112,11 @@ export const CommonDialog = ({
           size="small"
           aria-label="Close dialog"
           sx={{
-            color: '#667085',
+            color: "#667085",
             ml: 1,
             flexShrink: 0,
-            '&:hover': {
-              backgroundColor: '#F2F4F7',
+            "&:hover": {
+              backgroundColor: "#F2F4F7",
             },
             ...closeButtonSx,
           }}
@@ -130,7 +130,7 @@ export const CommonDialog = ({
         sx={{
           px: 2,
           py: 2.5,
-          borderColor: '#E5E7EB',
+          borderColor: "#E5E7EB",
           ...contentSx,
         }}
       >
@@ -144,7 +144,7 @@ export const CommonDialog = ({
             py: 1,
             gap: 1,
             flexShrink: 0,
-            borderTop: '1px solid #E5EAF1',
+            borderTop: "1px solid #E5EAF1",
             ...actionsSx,
           }}
         >
