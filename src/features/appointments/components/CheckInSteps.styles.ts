@@ -1,0 +1,53 @@
+import type { Theme } from "@mui/material";
+import type { SystemStyleObject } from "@mui/system";
+export const checkInStepsStyles: Record<string, SystemStyleObject<Theme>> = {
+  wrap: {
+    p: 2,
+    mb: 2,
+    display: "grid",
+    gridTemplateColumns: "repeat(3,1fr)",
+    alignItems: "center",
+    textAlign: "center",
+    border: "1px solid #DCE3ED",
+    borderRadius: 2,
+    bgcolor: "#fff",
+  },
+  step: {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: 0.6,
+    color: "#60718A",
+    fontSize: 13,
+    fontWeight: 600,
+    "&:not(:last-child)::after": {
+      content: '""',
+      position: "absolute",
+      top: 13,
+      left: "calc(50% + 18px)",
+      width: "calc(100% - 36px)",
+      height: 2,
+      bgcolor: "#DCE3ED",
+    },
+  },
+  completed: { "&:not(:last-child)::after": { bgcolor: "#4267B2" } },
+  circle: {
+    zIndex: 1,
+    width: 28,
+    height: 28,
+    display: "grid",
+    placeItems: "center",
+    border: "2px solid #DCE3ED",
+    borderRadius: "50%",
+    bgcolor: "#fff",
+    fontSize: 12,
+  },
+  current: {
+    bgcolor: "#4267B2",
+    borderColor: "#CFE0F7",
+    color: "#fff",
+    boxShadow: "0 0 0 3px #DCEAFF",
+  },
+  done: { bgcolor: "#4267B2", borderColor: "#4267B2", color: "#fff" },
+};

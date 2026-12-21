@@ -1,34 +1,36 @@
-import { render, screen } from '@testing-library/react';
-import '@testing-library/jest-dom/vitest';
-import { ErrorBoundary } from './ErrorBoundary';
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+import { ErrorBoundary } from "./ErrorBoundary";
 
 function Bomb(): never {
-  throw new Error('boom');
+  throw new Error("boom");
 }
 
-describe('ErrorBoundary', () => {
-  it('renders children when there is no error', () => {
+describe("ErrorBoundary", () => {
+  it("renders children when there is no error", () => {
     render(
       <ErrorBoundary>
         <div>safe content</div>
       </ErrorBoundary>,
     );
 
-    expect(screen.queryByText('safe content')).not.toBeNull();
+    expect(screen.queryByText("safe content")).not.toBeNull();
   });
 
-  it('renders a fallback UI when a child throws', () => {
-    const consoleError = console.error;
-    console.error = () => {};
+  it("renders a fallback UI when a child throws", () => {
+    const consoleError = vi
+      .spyOn(console, "error")
+      .mockImplementation(() => {});
+    try {
+      render(
+        <ErrorBoundary>
+          <Bomb />
+        </ErrorBoundary>,
+      );
 
-    render(
-      <ErrorBoundary>
-        <Bomb />
-      </ErrorBoundary>,
-    );
-
-    expect(screen.queryByText('Something went wrong')).not.toBeNull();
-
-    console.error = consoleError;
+      expect(screen.getByText("Something went wrong")).toBeTruthy();
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 });

@@ -1,20 +1,20 @@
-import { InputAdornment, TextField } from '@mui/material';
-import SearchIcon from '@mui/icons-material/Search';
+import { InputAdornment, TextField } from "@mui/material";
+import SearchIcon from "@mui/icons-material/Search";
 
 export interface SearchBarProps {
   value: string;
   onChange: (value: string) => void;
   placeholder?: string;
   fullWidth?: boolean;
-  size?: 'small' | 'medium';
+  size?: "small" | "medium";
 }
 
 export const SearchBar = ({
   value,
   onChange,
-  placeholder = 'Search...',
+  placeholder = "Search...",
   fullWidth = false,
-  size = 'small',
+  size = "small",
 }: SearchBarProps) => {
   return (
     <TextField
@@ -25,39 +25,39 @@ export const SearchBar = ({
       size={size}
       variant="outlined"
       sx={{
-        width: fullWidth ? '100%' : 240,
+        width: fullWidth ? "100%" : 240,
         minWidth: 0,
-        '& .MuiOutlinedInput-root': {
+        "& .MuiOutlinedInput-root": {
           height: 32,
-          borderRadius: '7px',
-          backgroundColor: '#FFFFFF',
-          color: '#183153',
-          '& fieldset': {
-            borderColor: '#DCE4F0',
+          borderRadius: "7px",
+          backgroundColor: "#FFFFFF",
+          color: "#183153",
+          "& fieldset": {
+            borderColor: "#DCE4F0",
           },
-          '&:hover fieldset': {
-            borderColor: '#B8C5D6',
+          "&:hover fieldset": {
+            borderColor: "#B8C5D6",
           },
-          '&.Mui-focused fieldset': {
-            borderColor: '#4169B2',
+          "&.Mui-focused fieldset": {
+            borderColor: "#4169B2",
             borderWidth: 1,
           },
         },
-        '& .MuiInputBase-input': {
+        "& .MuiInputBase-input": {
           py: 0.75,
           px: 0.5,
           fontSize: 12,
           lineHeight: 1.4,
-          '&::placeholder': {
-            color: '#52647A',
+          "&::placeholder": {
+            color: "#52647A",
             opacity: 1,
           },
         },
-        '& .MuiInputAdornment-root': {
+        "& .MuiInputAdornment-root": {
           mr: 0.5,
-          color: '#64748B',
+          color: "#64748B",
         },
-        '& .MuiSvgIcon-root': {
+        "& .MuiSvgIcon-root": {
           fontSize: 16,
         },
       }}

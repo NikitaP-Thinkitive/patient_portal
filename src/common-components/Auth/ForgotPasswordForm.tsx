@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Box, Typography, Link, Stack } from '@mui/material';
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import { TextFields } from '../forms/TextFields';
-import { Buttons } from '../buttons/Buttons';
+import { useState } from "react";
+import { Box, Typography, Link, Stack } from "@mui/material";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import { TextFields } from "../forms/TextFields";
+import { Buttons } from "../buttons/Buttons";
 
 interface ForgotPasswordFormProps {
   onBackToLogin?: () => void;
@@ -15,7 +15,7 @@ export function ForgotPasswordForm({
   onSubmit,
   loading = false,
 }: ForgotPasswordFormProps) {
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState("");
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -31,11 +31,11 @@ export function ForgotPasswordForm({
           underline="none"
           onClick={onBackToLogin}
           sx={{
-            display: 'flex',
-            alignItems: 'center',
+            display: "flex",
+            alignItems: "center",
             gap: 1,
-            justifyContent: 'flex-start',
-            color: '#344563',
+            justifyContent: "flex-start",
+            color: "#344563",
             fontSize: 13,
           }}
         >
@@ -60,7 +60,7 @@ export function ForgotPasswordForm({
         />
 
         <Buttons type="submit" fullWidth disabled={loading}>
-          {loading ? 'Sending...' : 'Send code'}
+          {loading ? "Sending..." : "Send code"}
         </Buttons>
       </Stack>
     </Box>

@@ -1,6 +1,6 @@
-import dayjs, { type Dayjs } from 'dayjs';
-import { TimePicker as MuiTimePicker } from '@mui/x-date-pickers/TimePicker';
-import type { SxProps, Theme } from '@mui/material';
+import dayjs, { type Dayjs } from "dayjs";
+import { TimePicker as MuiTimePicker } from "@mui/x-date-pickers/TimePicker";
+import type { SxProps, Theme } from "@mui/material";
 
 export interface TimePickerProps {
   label?: string;
@@ -14,12 +14,12 @@ export interface TimePickerProps {
   maxTime?: string;
   error?: boolean;
   helperText?: string;
-  size?: 'small' | 'medium';
+  size?: "small" | "medium";
   sx?: SxProps<Theme>;
 }
 
 export const TimePicker = ({
-  label = 'Select Time',
+  label = "Select Time",
   value,
   onChange,
   disabled = false,
@@ -30,13 +30,13 @@ export const TimePicker = ({
   maxTime,
   error = false,
   helperText,
-  size = 'small',
+  size = "small",
   sx,
 }: TimePickerProps) => {
   const parseTime = (time: string | null | undefined): Dayjs | null => {
     if (!time) return null;
 
-    const parsedTime = dayjs(time, 'HH:mm', true);
+    const parsedTime = dayjs(time, "HH:mm", true);
 
     return parsedTime.isValid() ? parsedTime : null;
   };
@@ -46,11 +46,11 @@ export const TimePicker = ({
       label={label}
       value={parseTime(value)}
       onChange={(newValue) => {
-        onChange(newValue?.isValid() ? newValue.format('HH:mm') : null);
+        onChange(newValue?.isValid() ? newValue.format("HH:mm") : null);
       }}
       disabled={disabled}
       ampm={ampm}
-      format={format ?? (ampm ? 'hh:mm A' : 'HH:mm')}
+      format={format ?? (ampm ? "hh:mm A" : "HH:mm")}
       minTime={parseTime(minTime) ?? undefined}
       maxTime={parseTime(maxTime) ?? undefined}
       slotProps={{
@@ -63,7 +63,7 @@ export const TimePicker = ({
           sx: [
             {
               width: 200,
-              '& .MuiOutlinedInput-root': {
+              "& .MuiOutlinedInput-root": {
                 borderRadius: 2,
               },
             },

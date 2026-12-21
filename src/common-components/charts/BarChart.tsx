@@ -9,11 +9,11 @@ import {
   LabelList,
   Cell,
   ResponsiveContainer,
-} from 'recharts';
+} from "recharts";
 
-import { Box, Typography } from '@mui/material';
+import { Box, Typography } from "@mui/material";
 
-import type { BarChartProps } from './types';
+import type { BarChartProps } from "./types";
 
 export const BarChart = ({
   title,
@@ -22,7 +22,7 @@ export const BarChart = ({
   xAxisKey,
   barKeys,
   height = 300,
-  colors = ['#2563EB', '#14B8A6', '#F59E0B'],
+  colors = ["#2563EB", "#14B8A6", "#F59E0B"],
   horizontal = false,
   showLegend = true,
   showGrid = true,
@@ -38,18 +38,18 @@ export const BarChart = ({
   barColors,
   labelKey,
   showValues = false,
-  valueSuffix = 'k',
+  valueSuffix = "k",
   showYAxisTicks = true,
   showVerticalGrid = true,
 }: BarChartProps) => {
   return (
     <Box
       sx={{
-        width: '100%',
+        width: "100%",
         p: 2.5,
-        border: '1px solid #E5E7EB',
+        border: "1px solid #E5E7EB",
         borderRadius: 2,
-        backgroundColor: '#FFFFFF',
+        backgroundColor: "#FFFFFF",
       }}
     >
       {title && <Typography>{title}</Typography>}
@@ -60,13 +60,13 @@ export const BarChart = ({
         </Typography>
       )}
 
-      <Box sx={{ width: '100%', height }}>
+      <Box sx={{ width: "100%", height }}>
         <ResponsiveContainer width="100%" height="100%">
           <RechartsBarChart
             barSize={barSize}
             barGap={barGap}
             data={data}
-            layout={horizontal ? 'vertical' : 'horizontal'}
+            layout={horizontal ? "vertical" : "horizontal"}
             margin={{
               top: valueLabel || labelKey ? 24 : 10,
               right: 20,
@@ -76,25 +76,27 @@ export const BarChart = ({
           >
             {showGrid && (
               <CartesianGrid
-                strokeDasharray={gridColor ? undefined : '3 3'}
+                strokeDasharray={gridColor ? undefined : "3 3"}
                 stroke={gridColor}
                 vertical={!horizontal && showVerticalGrid && !gridColor}
               />
             )}
 
             <XAxis
-              type={horizontal ? 'number' : 'category'}
+              type={horizontal ? "number" : "category"}
               dataKey={horizontal ? undefined : xAxisKey}
               axisLine={false}
               tickLine={false}
-              tick={axisTick ?? (showYAxisTicks || horizontal ? undefined : false)}
+              tick={
+                axisTick ?? (showYAxisTicks || horizontal ? undefined : false)
+              }
             />
 
             <YAxis
               hide={!showYAxis}
               domain={yDomain}
               tickCount={yDomain ? 5 : undefined}
-              type={horizontal ? 'category' : 'number'}
+              type={horizontal ? "category" : "number"}
               dataKey={horizontal ? xAxisKey : undefined}
               axisLine={false}
               tickLine={false}
@@ -130,11 +132,11 @@ export const BarChart = ({
                         : valueLabel
                           ? (value) => valueLabel(Number(value))
                           : (value) =>
-                              valueSuffix === 'k'
+                              valueSuffix === "k"
                                 ? `$${Number(value).toFixed(1)}k`
                                 : `${value} ${valueSuffix}`
                     }
-                    style={{ fontSize: 11, fontWeight: 600, fill: '#162B47' }}
+                    style={{ fontSize: 11, fontWeight: 600, fill: "#162B47" }}
                   />
                 )}
               </Bar>

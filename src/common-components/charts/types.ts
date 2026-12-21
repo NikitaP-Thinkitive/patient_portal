@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
 export interface BarChartData {
   /** A pair [from, to] draws a bar floating between the two numbers */
@@ -62,7 +62,7 @@ export interface LineChartProps {
   showGrid?: boolean;
   showTooltip?: boolean;
   showDots?: boolean;
-  curveType?: 'monotone' | 'linear' | 'step';
+  curveType?: "monotone" | "linear" | "step";
 }
 
 export interface PieChartData {

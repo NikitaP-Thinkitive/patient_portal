@@ -1,11 +1,11 @@
-import type { ReactNode } from 'react';
+import type { ReactNode } from "react";
 
-import { Box, Drawer, IconButton, Typography } from '@mui/material';
-import type { Theme } from '@mui/material';
-import type { SystemStyleObject } from '@mui/system';
+import { Box, Drawer, IconButton, Typography } from "@mui/material";
+import type { Theme } from "@mui/material";
+import type { SystemStyleObject } from "@mui/system";
 
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
-import CloseIcon from '@mui/icons-material/Close';
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
+import CloseIcon from "@mui/icons-material/Close";
 
 export interface CommonDrawerProps {
   open: boolean;
@@ -14,7 +14,7 @@ export interface CommonDrawerProps {
   description?: ReactNode;
   children: ReactNode;
   actions?: ReactNode;
-  anchor?: 'left' | 'right' | 'top' | 'bottom';
+  anchor?: "left" | "right" | "top" | "bottom";
   width?: number | string;
   height?: number | string;
   paperSx?: SystemStyleObject<Theme>;
@@ -30,14 +30,14 @@ export const CommonDrawer = ({
   description,
   children,
   actions,
-  anchor = 'right',
+  anchor = "right",
   width = 500,
-  height = '70vh',
+  height = "70vh",
   paperSx,
   onBack,
   bodySx,
 }: CommonDrawerProps) => {
-  const isHorizontal = anchor === 'left' || anchor === 'right';
+  const isHorizontal = anchor === "left" || anchor === "right";
 
   return (
     <Drawer
@@ -47,12 +47,12 @@ export const CommonDrawer = ({
       slotProps={{
         paper: {
           sx: {
-            width: isHorizontal ? { xs: '100%', sm: width } : '100%',
-            height: isHorizontal ? '100%' : height,
-            maxWidth: '100%',
-            display: 'flex',
-            flexDirection: 'column',
-            backgroundColor: '#FFFFFF',
+            width: isHorizontal ? { xs: "100%", sm: width } : "100%",
+            height: isHorizontal ? "100%" : height,
+            maxWidth: "100%",
+            display: "flex",
+            flexDirection: "column",
+            backgroundColor: "#FFFFFF",
             ...paperSx,
           },
         },
@@ -60,19 +60,25 @@ export const CommonDrawer = ({
     >
       <Box
         sx={{
-          display: 'flex',
-          alignItems: 'flex-start',
-          justifyContent: 'space-between',
+          display: "flex",
+          alignItems: "flex-start",
+          justifyContent: "space-between",
           p: 2.5,
-          borderBottom: '1px solid #E5E7EB',
+          borderBottom: "1px solid #E5E7EB",
         }}
       >
-        <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 1.5 }}>
           {onBack && (
             <IconButton
               onClick={onBack}
               aria-label="Back"
-              sx={{ border: 1, borderColor: '#E2E8F0', borderRadius: '8px', width: 40, height: 40 }}
+              sx={{
+                border: 1,
+                borderColor: "#E2E8F0",
+                borderRadius: "8px",
+                width: 40,
+                height: 40,
+              }}
             >
               <ArrowBackIosNewIcon sx={{ fontSize: 16 }} />
             </IconButton>
@@ -82,7 +88,7 @@ export const CommonDrawer = ({
               sx={{
                 fontSize: 18,
                 fontWeight: 600,
-                color: '#202124',
+                color: "#202124",
               }}
             >
               {title}
@@ -92,7 +98,7 @@ export const CommonDrawer = ({
               <Typography
                 sx={{
                   fontSize: 13,
-                  color: '#667085',
+                  color: "#667085",
                   mt: 0.5,
                 }}
               >
@@ -110,7 +116,7 @@ export const CommonDrawer = ({
       <Box
         sx={{
           flex: 1,
-          overflowY: 'auto',
+          overflowY: "auto",
           p: 2.5,
           ...bodySx,
         }}
@@ -122,9 +128,9 @@ export const CommonDrawer = ({
         <Box
           sx={{
             p: 2,
-            borderTop: '1px solid #E5E7EB',
-            display: 'flex',
-            justifyContent: 'flex-end',
+            borderTop: "1px solid #E5E7EB",
+            display: "flex",
+            justifyContent: "flex-end",
             gap: 1.5,
           }}
         >

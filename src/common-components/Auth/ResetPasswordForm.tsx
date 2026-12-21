@@ -1,48 +1,53 @@
-import { useState, type FormEvent } from 'react';
-import { Box, Stack, Typography } from '@mui/material';
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined';
+import { useState, type FormEvent } from "react";
+import { Box, Stack, Typography } from "@mui/material";
+import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 
-import { TextFields } from '../forms/TextFields';
-import { Buttons } from '../buttons/Buttons';
+import { TextFields } from "../forms/TextFields";
+import { Buttons } from "../buttons/Buttons";
 
 interface ResetPasswordFormProps {
   onSubmit?: (password: string) => void;
   loading?: boolean;
 }
 
-export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFormProps) {
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+export function ResetPasswordForm({
+  onSubmit,
+  loading = false,
+}: ResetPasswordFormProps) {
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
   const [submitted, setSubmitted] = useState(false);
 
   const requirements = [
     {
-      label: 'At least 8 characters',
+      label: "At least 8 characters",
       valid: password.length >= 8,
     },
     {
-      label: 'One uppercase letter',
+      label: "One uppercase letter",
       valid: /[A-Z]/.test(password),
     },
     {
-      label: 'One lowercase letter',
+      label: "One lowercase letter",
       valid: /[a-z]/.test(password),
     },
     {
-      label: 'One number',
+      label: "One number",
       valid: /\d/.test(password),
     },
     {
-      label: 'One special character',
+      label: "One special character",
       valid: /[^A-Za-z0-9]/.test(password),
     },
     {
-      label: 'Passwords match',
+      label: "Passwords match",
       valid: password.length > 0 && password === confirmPassword,
     },
   ];
 
-  const allRequirementsMet = requirements.every((requirement) => requirement.valid);
+  const allRequirementsMet = requirements.every(
+    (requirement) => requirement.valid,
+  );
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -61,7 +66,7 @@ export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFo
             sx={{
               fontSize: 18,
               fontWeight: 600,
-              color: '#172B4D',
+              color: "#172B4D",
               mb: 0.75,
             }}
           >
@@ -71,7 +76,7 @@ export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFo
           <Typography
             sx={{
               fontSize: 13,
-              color: '#44546F',
+              color: "#44546F",
             }}
           >
             Choose one you don't use anywhere else.
@@ -86,35 +91,35 @@ export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFo
           required
           autoComplete="new-password"
           sx={{
-            '& .MuiOutlinedInput-root': {
-              borderRadius: '6px',
+            "& .MuiOutlinedInput-root": {
+              borderRadius: "6px",
             },
           }}
         />
 
         <Box
           sx={{
-            border: '1px solid #DCE4F0',
-            borderRadius: '7px',
-            backgroundColor: '#F7F9FC',
+            border: "1px solid #DCE4F0",
+            borderRadius: "7px",
+            backgroundColor: "#F7F9FC",
             p: 1.5,
           }}
         >
           <Box
             sx={{
-              display: 'flex',
-              alignItems: 'center',
+              display: "flex",
+              alignItems: "center",
               gap: 1,
               mb: 0.75,
             }}
           >
-            <LockOutlinedIcon sx={{ fontSize: 15, color: '#64748B' }} />
+            <LockOutlinedIcon sx={{ fontSize: 15, color: "#64748B" }} />
 
             <Typography
               sx={{
                 fontSize: 12,
                 fontWeight: 600,
-                color: '#172B4D',
+                color: "#172B4D",
               }}
             >
               Your password must have
@@ -123,8 +128,8 @@ export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFo
 
           <Box
             sx={{
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', sm: '1fr 1fr' },
+              display: "grid",
+              gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" },
               columnGap: 1.5,
               rowGap: 0.5,
               pl: 0.5,
@@ -134,24 +139,24 @@ export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFo
               <Box
                 key={requirement.label}
                 sx={{
-                  display: 'flex',
-                  alignItems: 'center',
+                  display: "flex",
+                  alignItems: "center",
                   gap: 0.75,
                 }}
               >
                 <Typography
                   sx={{
                     fontSize: 13,
-                    color: requirement.valid ? '#16A36A' : '#64748B',
+                    color: requirement.valid ? "#16A36A" : "#64748B",
                   }}
                 >
-                  {requirement.valid ? '✓' : '◦'}
+                  {requirement.valid ? "✓" : "◦"}
                 </Typography>
 
                 <Typography
                   sx={{
                     fontSize: 12,
-                    color: requirement.valid ? '#16845B' : '#44546F',
+                    color: requirement.valid ? "#16845B" : "#44546F",
                   }}
                 >
                   {requirement.label}
@@ -169,22 +174,30 @@ export function ResetPasswordForm({ onSubmit, loading = false }: ResetPasswordFo
           required
           autoComplete="new-password"
           error={submitted && password !== confirmPassword}
-          helperText={submitted && password !== confirmPassword ? 'Passwords do not match' : ''}
+          helperText={
+            submitted && password !== confirmPassword
+              ? "Passwords do not match"
+              : ""
+          }
           sx={{
-            '& .MuiOutlinedInput-root': {
-              borderRadius: '6px',
+            "& .MuiOutlinedInput-root": {
+              borderRadius: "6px",
             },
           }}
         />
 
         {submitted && !allRequirementsMet && password === confirmPassword && (
-          <Typography sx={{ fontSize: 12, color: '#D32F2F' }}>
+          <Typography sx={{ fontSize: 12, color: "#D32F2F" }}>
             Please meet all password requirements.
           </Typography>
         )}
 
-        <Buttons type="submit" fullWidth disabled={loading || !allRequirementsMet}>
-          {loading ? 'Saving...' : 'Save password'}
+        <Buttons
+          type="submit"
+          fullWidth
+          disabled={loading || !allRequirementsMet}
+        >
+          {loading ? "Saving..." : "Save password"}
         </Buttons>
       </Stack>
     </Box>

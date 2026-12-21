@@ -1,8 +1,8 @@
-import { useState } from 'react';
-import { Box, Typography, Link, Stack } from '@mui/material';
+import { useState } from "react";
+import { Box, Typography, Link, Stack } from "@mui/material";
 
-import { TextFields } from '../forms/TextFields';
-import { Buttons } from '../buttons/Buttons';
+import { TextFields } from "../forms/TextFields";
+import { Buttons } from "../buttons/Buttons";
 
 export interface LoginFormProps {
   onSubmit?: (values: { email: string; password: string }) => void;
@@ -11,9 +11,13 @@ export interface LoginFormProps {
   loading?: boolean;
 }
 
-export function LoginForm({ onSubmit, onForgotPassword, loading = false }: LoginFormProps) {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+export function LoginForm({
+  onSubmit,
+  onForgotPassword,
+  loading = false,
+}: LoginFormProps) {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -46,15 +50,20 @@ export function LoginForm({ onSubmit, onForgotPassword, loading = false }: Login
           <TextFields
             label="Password"
             placeholder="Enter your password"
-            type={showPassword ? 'text' : 'password'}
+            type={showPassword ? "text" : "password"}
             value={password}
             onChange={(event) => setPassword(event.target.value)}
             required
             autoComplete="current-password"
           />
 
-          <Box sx={{ display: 'flex', justifyContent: 'flex-end', mt: 1 }}>
-            <Link component="button" type="button" underline="hover" onClick={onForgotPassword}>
+          <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 1 }}>
+            <Link
+              component="button"
+              type="button"
+              underline="hover"
+              onClick={onForgotPassword}
+            >
               Forgot Password?
             </Link>
           </Box>

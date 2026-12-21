@@ -1,4 +1,4 @@
-import { SvgIcon, type SvgIconProps } from '@mui/material';
+import { SvgIcon, type SvgIconProps } from "@mui/material";
 
 export function FilterFunnelIcon(props: SvgIconProps) {
   return (

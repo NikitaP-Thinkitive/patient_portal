@@ -1,5 +1,5 @@
-import { Component, type ErrorInfo, type ReactNode } from 'react';
-import { Box, Typography, Button } from '@mui/material';
+import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Box, Typography, Button } from "@mui/material";
 
 interface Props {
   children: ReactNode;
@@ -17,7 +17,7 @@ export class ErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {
-    console.error('Unhandled UI error:', error, errorInfo);
+    console.error("Unhandled UI error:", error, errorInfo);
   }
 
   handleReload = () => {
@@ -30,14 +30,14 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         <Box
           sx={{
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            minHeight: '100vh',
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            minHeight: "100vh",
             gap: 2,
             px: 2,
-            textAlign: 'center',
+            textAlign: "center",
           }}
         >
           <Typography variant="h5">Something went wrong</Typography>

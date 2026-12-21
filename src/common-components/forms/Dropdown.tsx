@@ -1,6 +1,13 @@
-import { useState } from 'react';
-import { Box, Typography, FormControl, Select, MenuItem, FormHelperText } from '@mui/material';
-import type { SxProps, Theme } from '@mui/material';
+import { useState } from "react";
+import {
+  Box,
+  Typography,
+  FormControl,
+  Select,
+  MenuItem,
+  FormHelperText,
+} from "@mui/material";
+import type { SxProps, Theme } from "@mui/material";
 
 export interface DropdownOption {
   label: string;
@@ -30,7 +37,7 @@ export function Dropdown({
   value,
   options,
   onChange,
-  placeholder = 'Select an option',
+  placeholder = "Select an option",
   disabled = false,
   required = false,
   error = false,
@@ -46,7 +53,8 @@ export function Dropdown({
     ? {
         open,
         // Mouse-down is ignored; the keyboard still opens it
-        onOpen: (event: React.SyntheticEvent) => event.type === 'keydown' && setOpen(true),
+        onOpen: (event: React.SyntheticEvent) =>
+          event.type === "keydown" && setOpen(true),
         onClose: () => setOpen(false),
         SelectDisplayProps: { onClick: () => setOpen(true) },
       }
@@ -54,22 +62,25 @@ export function Dropdown({
 
   return (
     <Box
-      sx={[{ width: fullWidth ? '100%' : 'auto' }, ...(Array.isArray(sx) ? sx : sx ? [sx] : [])]}
+      sx={[
+        { width: fullWidth ? "100%" : "auto" },
+        ...(Array.isArray(sx) ? sx : sx ? [sx] : []),
+      ]}
     >
       {label && (
         <Typography
           component="label"
           variant="body2"
           sx={{
-            display: 'block',
+            display: "block",
             mb: 0.75,
             fontWeight: 500,
-            fontSize: '13px',
-            color: '#475467',
+            fontSize: "13px",
+            color: "#475467",
           }}
         >
           {label}
-          {required && ' *'}
+          {required && " *"}
         </Typography>
       )}
 
@@ -89,34 +100,41 @@ export function Dropdown({
             {
               height: 38,
               minHeight: 38,
-              fontSize: '14px',
+              fontSize: "14px",
 
-              '& .MuiSelect-select': {
-                padding: '8px 12px',
-                fontSize: '14px',
-                minHeight: 'unset',
-                display: 'flex',
-                alignItems: 'center',
+              "& .MuiSelect-select": {
+                padding: "8px 12px",
+                fontSize: "14px",
+                minHeight: "unset",
+                display: "flex",
+                alignItems: "center",
               },
 
-              '& .MuiSelect-icon': {
+              "& .MuiSelect-icon": {
                 fontSize: 20,
               },
             },
-            ...(Array.isArray(selectSx) ? selectSx : selectSx ? [selectSx] : []),
+            ...(Array.isArray(selectSx)
+              ? selectSx
+              : selectSx
+                ? [selectSx]
+                : []),
           ]}
           renderValue={(selected) => {
             if (!selected) {
               return (
-                <Typography sx={{ fontSize: `${fontSize}px`, color: '#98A2B3' }}>
+                <Typography
+                  sx={{ fontSize: `${fontSize}px`, color: "#98A2B3" }}
+                >
                   {placeholder}
                 </Typography>
               );
             }
 
             return (
-              <Typography sx={{ fontSize: `${fontSize}px`, color: '#344054' }}>
-                {options.find((option) => option.value === selected)?.label ?? selected}
+              <Typography sx={{ fontSize: `${fontSize}px`, color: "#344054" }}>
+                {options.find((option) => option.value === selected)?.label ??
+                  selected}
               </Typography>
             );
           }}
@@ -126,7 +144,11 @@ export function Dropdown({
           </MenuItem>
 
           {options.map((option) => (
-            <MenuItem key={option.value} value={option.value} sx={{ fontSize: `${fontSize}px` }}>
+            <MenuItem
+              key={option.value}
+              value={option.value}
+              sx={{ fontSize: `${fontSize}px` }}
+            >
               {option.label}
             </MenuItem>
           ))}

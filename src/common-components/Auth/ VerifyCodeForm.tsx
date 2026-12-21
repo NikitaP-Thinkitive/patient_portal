@@ -1,9 +1,9 @@
-import { useEffect, useState } from 'react';
-import { Box, Typography, Link, Stack } from '@mui/material';
-import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
+import { useEffect, useState } from "react";
+import { Box, Typography, Link, Stack } from "@mui/material";
+import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
 
-import { TextFields } from '../forms/TextFields';
-import { Buttons } from '../buttons/Buttons';
+import { TextFields } from "../forms/TextFields";
+import { Buttons } from "../buttons/Buttons";
 
 interface VerifyCodeFormProps {
   email: string;
@@ -20,7 +20,7 @@ export function VerifyCodeForm({
   onResend,
   loading = false,
 }: VerifyCodeFormProps) {
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState("");
   const [countdown, setCountdown] = useState(60);
 
   useEffect(() => {
@@ -34,11 +34,11 @@ export function VerifyCodeForm({
   }, [countdown]);
 
   const maskedEmail = (value: string) => {
-    const [name, domain] = value.split('@');
+    const [name, domain] = value.split("@");
 
     if (!name || !domain) return value;
 
-    return `${name.slice(0, 1)}${'*'.repeat(Math.max(name.length - 1, 4))}@${domain}`;
+    return `${name.slice(0, 1)}${"*".repeat(Math.max(name.length - 1, 4))}@${domain}`;
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
@@ -51,7 +51,7 @@ export function VerifyCodeForm({
 
   const handleResend = () => {
     onResend?.();
-    setCode('');
+    setCode("");
     setCountdown(60);
   };
 
@@ -64,11 +64,11 @@ export function VerifyCodeForm({
           underline="none"
           onClick={onBack}
           sx={{
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'flex-start',
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "flex-start",
             gap: 1,
-            color: '#344563',
+            color: "#344563",
             fontSize: 13,
           }}
         >
@@ -86,12 +86,18 @@ export function VerifyCodeForm({
           label="6-digit code"
           placeholder=""
           value={code}
-          onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
+          onChange={(event) =>
+            setCode(event.target.value.replace(/\D/g, "").slice(0, 6))
+          }
           required
         />
 
-        <Buttons type="submit" fullWidth disabled={loading || code.length !== 6}>
-          {loading ? 'Verifying...' : 'Verify code'}
+        <Buttons
+          type="submit"
+          fullWidth
+          disabled={loading || code.length !== 6}
+        >
+          {loading ? "Verifying..." : "Verify code"}
         </Buttons>
 
         <Box>
@@ -100,7 +106,12 @@ export function VerifyCodeForm({
               Resend code in {countdown}s
             </Typography>
           ) : (
-            <Link component="button" type="button" underline="hover" onClick={handleResend}>
+            <Link
+              component="button"
+              type="button"
+              underline="hover"
+              onClick={handleResend}
+            >
               Resend code
             </Link>
           )}
