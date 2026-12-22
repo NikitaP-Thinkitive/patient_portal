@@ -11,7 +11,12 @@ import { VitalHistoryTable } from "./VitalHistoryTable";
 // The design draws a 600x210 SVG scaled to 0.803, so its 13/14px text is 10.4/11.25px here.
 const X_TICK = { fill: "#5F6E85", fontSize: 11.25 };
 const Y_TICK = { fill: "#5F6E85", fontSize: 10.4 };
-const VALUE_LABEL = { fill: "#475569", fontSize: 11.25, fontWeight: 500, offset: 6 };
+const VALUE_LABEL = {
+  fill: "#475569",
+  fontSize: 11.25,
+  fontWeight: 500,
+  offset: 6,
+};
 const CHART_MARGIN = { top: 17.5, right: 10, left: 0, bottom: 0 };
 
 interface VitalSectionProps {
@@ -57,7 +62,9 @@ export function VitalSection({ config, readings }: VitalSectionProps) {
         </Typography>
       </Box>
 
-      <Typography sx={vitalsStyles.caption}>{config.caption(readings)}</Typography>
+      <Typography sx={vitalsStyles.caption}>
+        {config.caption(readings)}
+      </Typography>
 
       <LineChart
         bare
@@ -98,7 +105,10 @@ export function VitalSection({ config, readings }: VitalSectionProps) {
             <Box key={line.field} sx={vitalsStyles.legendItem}>
               <Box
                 component="span"
-                sx={{ ...vitalsStyles.legendSwatch, backgroundColor: line.color }}
+                sx={{
+                  ...vitalsStyles.legendSwatch,
+                  backgroundColor: line.color,
+                }}
               />
               {line.label}
             </Box>

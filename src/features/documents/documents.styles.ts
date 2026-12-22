@@ -41,7 +41,7 @@ export const documentsStyles: Record<string, SystemStyleObject<Theme>> = {
   },
   table: {
     "& th": { height: 32, color: "#52627A", fontSize: 13.5, fontWeight: 500 },
-    "& td": { height: 56, color: "#172B4D", fontSize: 13.5,fontWeight:500, },
+    "& td": { height: 56, color: "#172B4D", fontSize: 13.5, fontWeight: 500 },
   },
   documentCell: {
     display: "flex",

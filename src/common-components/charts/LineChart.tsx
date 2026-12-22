@@ -155,7 +155,6 @@ export function LineChart({
           />
         )}
 
-
         {showLegend && <Legend />}
 
         {lineKeys.map((key, index) => {

@@ -109,7 +109,12 @@ export function UploadDocumentDrawer({
           >
             {selected.label} — front
           </Typography>
-          <FileUploadTile label={selected.label} uploadText="Upload or take a photo" helperText="Attaches a sample for this demo" accept="image/*,.pdf" />
+          <FileUploadTile
+            label={selected.label}
+            uploadText="Upload or take a photo"
+            helperText="Attaches a sample for this demo"
+            accept="image/*,.pdf"
+          />
           {selected.id === "id" && (
             <Box sx={styles.formGrid}>
               {[

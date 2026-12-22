@@ -34,6 +34,8 @@ import {
   History,
 } from "lucide-react";
 
+import { useToDoCount } from "../features/forms/forms.mock";
+
 const altimedLogo = "/assets/altimed-logo.svg";
 
 const NAV_ITEMS = [
@@ -63,7 +65,6 @@ const NAV_ITEMS = [
     label: "Forms",
     path: "/patient-portal/forms",
     icon: ClipboardList,
-    count: 3,
   },
   { label: "Documents", path: "/patient-portal/documents", icon: Folder },
   { label: "Orders", path: "/patient-portal/orders", icon: FlaskConical },
@@ -112,6 +113,8 @@ type NavbarProps = {
 };
 
 export function Navbar({ children }: NavbarProps) {
+  const formsToDo = useToDoCount();
+
   const location = useLocation();
 
   // Sidebar account dropdown
@@ -229,7 +232,11 @@ export function Navbar({ children }: NavbarProps) {
             overflowY: "auto",
           }}
         >
-          {NAV_ITEMS.map(({ label, path, icon: Icon, count }) => {
+          {NAV_ITEMS.map((item) => {
+            const { label, path, icon: Icon } = item;
+            // The Forms badge follows what is still to do
+            const count =
+              label === "Forms" ? formsToDo || undefined : item.count;
             const active = isActive(path);
 
             return (

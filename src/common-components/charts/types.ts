@@ -102,7 +102,12 @@ export interface LineChartProps {
   /** Optional: how a value above a point is written (default: the number as is) */
   valueFormatter?: (value: number) => string;
   /** Optional: look of the values above the points */
-  valueLabel?: { fontSize?: number; fontWeight?: number; fill?: string; offset?: number };
+  valueLabel?: {
+    fontSize?: number;
+    fontWeight?: number;
+    fill?: string;
+    offset?: number;
+  };
   /** Optional: look of the labels under the chart / on the left side */
   xTick?: LineChartAxisTick;
   yTick?: LineChartAxisTick;
@@ -200,7 +205,12 @@ export interface AreaChartProps {
   /** Optional: thickness of the white ring around every dot (default 2) */
   dotRingWidth?: number;
   /** Optional: look of the values written by valueLabel */
-  valueStyle?: { fontSize?: number; fontWeight?: number; fill?: string; offset?: number };
+  valueStyle?: {
+    fontSize?: number;
+    fontWeight?: number;
+    fill?: string;
+    offset?: number;
+  };
 }
 
 export interface StackedBarChartData {

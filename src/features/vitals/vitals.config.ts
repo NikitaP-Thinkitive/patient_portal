@@ -21,7 +21,11 @@ export const VITAL_CONFIGS: VitalConfig[] = [
     decimals: 0,
     series: [
       { field: "systolic", label: "Systolic (top number)", color: BLUE },
-      { field: "diastolic", label: "Diastolic (bottom number)", color: LIGHT_BLUE },
+      {
+        field: "diastolic",
+        label: "Diastolic (bottom number)",
+        color: LIGHT_BLUE,
+      },
     ],
     band: [70, 130],
     yDomain: [70, 160],

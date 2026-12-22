@@ -101,7 +101,6 @@ export const BarChart = ({
               width={horizontal ? 100 : 45}
             />
 
-
             {showLegend && <Legend />}
 
             {barKeys.map((key, index) => (

@@ -1,10 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-  Box,
-  Button,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { Plus } from "lucide-react";
 import { StatusTabs } from "../../common-components/StatusTabs";
 import { BookingDrawer } from "../homes/components/BookingDrawer";
@@ -205,5 +201,14 @@ function select(
   setValue: (value: string) => void,
   options: string[],
 ) {
-  return <Dropdown value={value} onChange={setValue} options={options.map(option => ({label:option,value:option}))} fullWidth={false} fontSize={13} sx={{minWidth:150,bgcolor:'#fff'}} />;
+  return (
+    <Dropdown
+      value={value}
+      onChange={setValue}
+      options={options.map((option) => ({ label: option, value: option }))}
+      fullWidth={false}
+      fontSize={13}
+      sx={{ minWidth: 150, bgcolor: "#fff" }}
+    />
+  );
 }
