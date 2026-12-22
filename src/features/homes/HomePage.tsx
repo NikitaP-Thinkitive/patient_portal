@@ -56,13 +56,10 @@ export default function HomePage() {
 
   return (
     <Box sx={homeStyles.page}>
-      {/* Greeting */}
       <Typography sx={homeStyles.greeting}>{mockPatient.greeting}</Typography>
 
       <Box sx={homeStyles.columns}>
-        {/* LEFT MAIN COLUMN */}
         <Box sx={homeStyles.mainColumn}>
-          {/* Today's appointment */}
           <Card sx={homeStyles.todayCard} contentSx={{ p: 0 }}>
             <Box sx={homeStyles.todayHead}>
               <Typography sx={homeStyles.blueText}>Today</Typography>
@@ -125,7 +122,6 @@ export default function HomePage() {
             </Button>
           </Card>
 
-          {/* Upcoming appointments */}
           <Card
             sx={homeStyles.listCard}
             contentSx={{ p: 0 }}
@@ -158,9 +154,7 @@ export default function HomePage() {
             ))}
           </Card>
 
-          {/* Results and medications */}
           <Box sx={homeStyles.bottomGrid}>
-            {/* Lab results */}
             <Card
               sx={homeStyles.listCard}
               contentSx={{ p: 0 }}
@@ -200,7 +194,6 @@ export default function HomePage() {
               ))}
             </Card>
 
-            {/* Medications */}
             <Card
               sx={homeStyles.listCard}
               contentSx={{ p: 0 }}
@@ -242,9 +235,7 @@ export default function HomePage() {
           </Box>
         </Box>
 
-        {/* RIGHT SIDEBAR COLUMN */}
         <Box sx={homeStyles.sideColumn}>
-          {/* Quick booking card */}
           <Card sx={homeStyles.quickCard}>
             <Typography sx={homeStyles.quickTitle}>
               Need to see someone?
@@ -276,7 +267,6 @@ export default function HomePage() {
             </Button>
           </Card>
 
-          {/* Needs attention */}
           <Card
             sx={homeStyles.attentionCard}
             contentSx={{ p: 0 }}
@@ -303,7 +293,6 @@ export default function HomePage() {
             })}
           </Card>
 
-          {/* Allergies */}
           <Card
             sx={homeStyles.allergyCard}
             title={<Box sx={homeStyles.cardTitle}>⚠ Allergies</Box>}
@@ -328,7 +317,6 @@ export default function HomePage() {
         </Box>
       </Box>
 
-      {/* Booking drawer */}
       <BookingDrawer
         open={bookingOpen}
         onClose={finishBooking}

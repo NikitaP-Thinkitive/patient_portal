@@ -9,7 +9,6 @@ import type { Conversation } from "../messages.types";
 
 interface ConversationViewProps {
   conversation: Conversation | null;
-  /** Hidden on small screens until a conversation is opened */
   hidden?: boolean;
   onBack: () => void;
   onSend: (text: string) => void;

@@ -24,7 +24,6 @@ export interface CommonActionMenuProps {
   onAction: (actionId: string) => void;
   ariaLabel?: string;
   fontSize?: number;
-  /** Optional heading above the items; the items are indented under it */
   title?: string;
 }
 

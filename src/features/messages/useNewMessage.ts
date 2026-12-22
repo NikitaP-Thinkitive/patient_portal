@@ -2,7 +2,6 @@ import { useState } from "react";
 import { clinicTeam } from "./messages.mock";
 import type { ClinicMember, NewMessageStep } from "./messages.types";
 
-/** State for the New message dialog: pick a recipient, then write the message */
 export const useNewMessage = () => {
   const [open, setOpen] = useState(false);
   const [recipient, setRecipient] = useState<ClinicMember | null>(null);

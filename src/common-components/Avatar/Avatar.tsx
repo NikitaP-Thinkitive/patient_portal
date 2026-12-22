@@ -1,6 +1,5 @@
 import { Avatar as MuiAvatar } from "@mui/material";
 
-// Background colours used when a colorSeed is given (same seed, same colour)
 const SEED_COLORS = ["#3F66AF", "#177E89", "#AF1685", "#2D4B7D"];
 
 const getSeedColor = (seed: string) => {

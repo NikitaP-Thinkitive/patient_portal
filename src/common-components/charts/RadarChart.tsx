@@ -12,7 +12,6 @@ import { Box } from "@mui/material";
 
 import type { RadarChartProps } from "./types";
 
-/** Several things compared across the same few measures, drawn as overlapping shapes */
 export const RadarChart = ({
   data,
   axisKey,

@@ -38,13 +38,11 @@ export const useMessages = () => {
 
   const selectConversation = (id: string) => {
     setSelectedId(id);
-    // Opening a conversation marks it as read
     setConversations((prev) =>
       prev.map((c) => (c.id === id ? { ...c, unread: 0 } : c)),
     );
   };
 
-  /** Appends to an existing conversation (or creates it) and moves it to the top */
   const addMessage = (id: string, text: string, create: () => Conversation) => {
     setConversations((prev) => {
       const existing = prev.find((c) => c.id === id) ?? create();
@@ -57,14 +55,12 @@ export const useMessages = () => {
     });
   };
 
-  /** Reply inside the open conversation */
   const sendMessage = (text: string) => {
     const body = text.trim();
     if (!body || !selected) return;
     addMessage(selected.id, body, () => selected);
   };
 
-  /** Message from the New message dialog; reuses the member's thread if there is one */
   const sendNewMessage = (
     member: ClinicMember,
     subject: string,

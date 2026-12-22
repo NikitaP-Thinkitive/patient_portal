@@ -25,7 +25,6 @@ interface ConversationListProps {
   selectedId: string | null;
   filter: MessageFilter;
   query: string;
-  /** Hidden on small screens while a conversation is open */
   hidden?: boolean;
   onFilterChange: (value: MessageFilter) => void;
   onQueryChange: (value: string) => void;

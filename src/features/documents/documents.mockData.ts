@@ -17,7 +17,7 @@ export const documentsData: DocumentRecord[] = [
     category: "Clinical",
     received: "09/02/2026",
     addedBy: "Care team",
-    destination: "/patient-portal/visit-summary-0902.html",
+    destination: "/patient-portal/visit-summary-0902",
   },
   {
     id: "after-visit",

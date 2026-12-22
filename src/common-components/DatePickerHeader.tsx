@@ -3,7 +3,7 @@ import type { SystemStyleObject } from "@mui/system";
 import type { Theme } from "@mui/material";
 import type { PickersCalendarHeaderProps } from "@mui/x-date-pickers/PickersCalendarHeader";
 import dayjs from "dayjs";
-import { Dropdown } from "./forms/Dropdown";
+import { Dropdown } from "./forms/DropdownField";
 
 const MONTHS = Array.from({ length: 12 }, (_, index) => ({
   label: dayjs().month(index).format("MMMM"),
@@ -23,7 +23,7 @@ const style: Record<string, SystemStyleObject<Theme>> = {
     lineHeight: 1,
   },
   selects: { flex: 1, minWidth: 0, display: "flex", gap: "4px" },
-  // The month is wider, so "September" is not cut off
+
   month: { flex: "0 0 122px" },
   year: { flex: 1, minWidth: 0 },
   selectBox: {
@@ -47,7 +47,6 @@ const style: Record<string, SystemStyleObject<Theme>> = {
   },
 };
 
-/** Calendar top row of the design: previous / month / year / next, in place of MUI's title */
 export function DatePickerHeader({
   currentMonth,
   onMonthChange,

@@ -1,10 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import {
-  Box,
-  Button,
-  Typography,
-} from "@mui/material";
+import { Box, Button, Typography } from "@mui/material";
 import { Plus } from "lucide-react";
 import { StatusTabs } from "../../common-components/StatusTabs";
 import { BookingDrawer } from "../homes/components/BookingDrawer";
@@ -16,7 +12,7 @@ import {
 import { RescheduleDrawer } from "./components/RescheduleDrawer";
 import { BookAgainDrawer } from "./components/BookAgainDrawer";
 import { appointmentStyles as styles } from "./appointments.styles";
-import { Dropdown } from "../../common-components/forms/Dropdown";
+import { Dropdown } from "../../common-components/forms/DropdownField";
 import {
   appointmentProviderOptions,
   appointments,
@@ -173,9 +169,7 @@ export default function AppointmentPage() {
               key={`${item.month}-${item.day}-${item.title}`}
               appointment={item}
               onBookAgain={() => setRebookAppointment(item)}
-              onSummary={() =>
-                navigate("/patient-portal/visit-summary-0902.html")
-              }
+              onSummary={() => navigate("/patient-portal/visit-summary-0902")}
             />
           ))}
         </>
@@ -205,5 +199,14 @@ function select(
   setValue: (value: string) => void,
   options: string[],
 ) {
-  return <Dropdown value={value} onChange={setValue} options={options.map(option => ({label:option,value:option}))} fullWidth={false} fontSize={13} sx={{minWidth:150,bgcolor:'#fff'}} />;
+  return (
+    <Dropdown
+      value={value}
+      onChange={setValue}
+      options={options.map((option) => ({ label: option, value: option }))}
+      fullWidth={false}
+      fontSize={13}
+      sx={{ minWidth: 150, bgcolor: "#fff" }}
+    />
+  );
 }
