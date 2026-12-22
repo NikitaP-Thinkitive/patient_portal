@@ -4,7 +4,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   Legend,
   LabelList,
   ResponsiveContainer,
@@ -22,7 +21,6 @@ export function AreaChart({
   colors = ["#2563EB", "#14B8A6", "#F59E0B"],
   showLegend = true,
   showGrid = true,
-  showTooltip = true,
   stacked = false,
   showYAxis = true,
   valueLabel,
@@ -35,7 +33,118 @@ export function AreaChart({
   axisTick = { fill: "#64748B", fontSize: 12 },
   showValues = false,
   showVerticalGrid = false,
+  bare = false,
+  margin,
+  xAxisHeight,
+  xTickMargin,
+  lineWidth = 2,
+  dotRadius = 3.5,
+  dotRingWidth = 2,
+  valueStyle,
 }: AreaChartProps) {
+  const chart = (
+    <ResponsiveContainer width="100%" height="100%">
+      <RechartsAreaChart
+        data={data}
+        margin={{
+          top: valueLabel ? 24 : 10,
+          right: 20,
+          left: 5,
+          bottom: 5,
+          ...margin,
+        }}
+      >
+        {showGrid && (
+          <CartesianGrid
+            strokeDasharray={gridColor ? undefined : "3 3"}
+            stroke={gridColor ?? "#E5E7EB"}
+            vertical={showVerticalGrid}
+          />
+        )}
+
+        <XAxis
+          dataKey={xAxisKey}
+          axisLine={false}
+          tickLine={false}
+          tick={axisTick}
+          padding={{ left: sidePadding, right: sidePadding }}
+          height={xAxisHeight}
+          tickMargin={xTickMargin}
+          tickSize={xTickMargin === undefined ? undefined : 0}
+        />
+
+        <YAxis
+          hide={!showYAxis}
+          domain={yDomain}
+          tickCount={yDomain ? 5 : undefined}
+          axisLine={false}
+          tickLine={false}
+          tick={{ fill: "#64748B", fontSize: 12 }}
+        />
+
+
+        {showLegend && <Legend />}
+
+        {areaKeys.map((key, index) => (
+          <Area
+            activeDot={false}
+            key={key}
+            type={straight ? "linear" : "monotone"}
+            dataKey={key}
+            stroke={colors[index % colors.length]}
+            fill={colors[index % colors.length]}
+            fillOpacity={fillOpacity}
+            baseValue={yDomain?.[0]}
+            strokeWidth={lineWidth}
+            stackId={stacked ? "stack" : undefined}
+            connectNulls
+            dot={
+              showDots
+                ? {
+                    r: dotRadius,
+                    fill: colors[index % colors.length],
+                    stroke: "#FFFFFF",
+                    strokeWidth: dotRingWidth,
+                    fillOpacity: 1,
+                  }
+                : false
+            }
+            isAnimationActive={false}
+            label={
+              showValues && !valueLabel
+                ? {
+                    position: "top",
+                    fill: "#183153",
+                    fontSize: 11,
+                    fontWeight: 700,
+                  }
+                : undefined
+            }
+          >
+            {valueLabel && (
+              <LabelList
+                dataKey={key}
+                position="top"
+                offset={valueStyle?.offset ?? 8}
+                formatter={(value) => valueLabel(Number(value))}
+                style={{
+                  fontSize: valueStyle?.fontSize ?? 11,
+                  fontWeight: valueStyle?.fontWeight ?? 600,
+                  fill: valueStyle?.fill ?? "#162B47",
+                }}
+              />
+            )}
+          </Area>
+        ))}
+      </RechartsAreaChart>
+    </ResponsiveContainer>
+  );
+
+  // Only the chart: no card frame, title or "no data" box
+  if (bare) {
+    return <div style={{ width: "100%", height }}>{chart}</div>;
+  }
+
   return (
     <div
       style={{
@@ -73,93 +182,7 @@ export function AreaChart({
         </div>
       ) : (
         <div style={{ width: "100%", height }}>
-          <ResponsiveContainer width="100%" height="100%">
-            <RechartsAreaChart
-              data={data}
-              margin={{
-                top: valueLabel ? 24 : 10,
-                right: 20,
-                left: 5,
-                bottom: 5,
-              }}
-            >
-              {showGrid && (
-                <CartesianGrid
-                  strokeDasharray={gridColor ? undefined : "3 3"}
-                  stroke={gridColor ?? "#E5E7EB"}
-                  vertical={showVerticalGrid}
-                />
-              )}
-
-              <XAxis
-                dataKey={xAxisKey}
-                axisLine={false}
-                tickLine={false}
-                tick={axisTick}
-                padding={{ left: sidePadding, right: sidePadding }}
-              />
-
-              <YAxis
-                hide={!showYAxis}
-                domain={yDomain}
-                tickCount={yDomain ? 5 : undefined}
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: "#64748B", fontSize: 12 }}
-              />
-
-              {showTooltip && <Tooltip />}
-
-              {showLegend && <Legend />}
-
-              {areaKeys.map((key, index) => (
-                <Area
-                  key={key}
-                  type={straight ? "linear" : "monotone"}
-                  dataKey={key}
-                  stroke={colors[index % colors.length]}
-                  fill={colors[index % colors.length]}
-                  fillOpacity={fillOpacity}
-                  baseValue={yDomain?.[0]}
-                  strokeWidth={2}
-                  stackId={stacked ? "stack" : undefined}
-                  connectNulls
-                  dot={
-                    showDots
-                      ? {
-                          r: 3.5,
-                          fill: colors[index % colors.length],
-                          stroke: "#FFFFFF",
-                          strokeWidth: 2,
-                          fillOpacity: 1,
-                        }
-                      : false
-                  }
-                  isAnimationActive={false}
-                  label={
-                    showValues && !valueLabel
-                      ? {
-                          position: "top",
-                          fill: "#183153",
-                          fontSize: 11,
-                          fontWeight: 700,
-                        }
-                      : undefined
-                  }
-                >
-                  {valueLabel && (
-                    <LabelList
-                      dataKey={key}
-                      position="top"
-                      offset={8}
-                      formatter={(value) => valueLabel(Number(value))}
-                      style={{ fontSize: 11, fontWeight: 600, fill: "#162B47" }}
-                    />
-                  )}
-                </Area>
-              ))}
-            </RechartsAreaChart>
-          </ResponsiveContainer>
+          {chart}
         </div>
       )}
     </div>

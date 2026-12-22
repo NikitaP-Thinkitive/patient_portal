@@ -4,7 +4,6 @@ import {
   FunnelChart as FunnelCharts,
   LabelList,
   ResponsiveContainer,
-  Tooltip,
 } from "recharts";
 
 import type { FunnelChartProps } from "./types";
@@ -17,7 +16,6 @@ const FunnelChart = ({
   data,
   height = 300,
   colors = DEFAULT_COLORS,
-  showTooltip = true,
   showLabels = true,
 }: FunnelChartProps) => {
   const isEmpty = data.length === 0;
@@ -83,7 +81,6 @@ const FunnelChart = ({
         <div style={{ width: "100%", height }}>
           <ResponsiveContainer width="100%" height="100%">
             <FunnelCharts>
-              {showTooltip && <Tooltip />}
 
               <Funnel
                 data={data}

@@ -4,7 +4,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   Legend,
   LabelList,
   Cell,
@@ -26,7 +25,6 @@ export const BarChart = ({
   horizontal = false,
   showLegend = true,
   showGrid = true,
-  showTooltip = true,
   showYAxis = true,
   valueLabel,
   gridColor,
@@ -103,7 +101,6 @@ export const BarChart = ({
               width={horizontal ? 100 : 45}
             />
 
-            {showTooltip && <Tooltip />}
 
             {showLegend && <Legend />}
 
