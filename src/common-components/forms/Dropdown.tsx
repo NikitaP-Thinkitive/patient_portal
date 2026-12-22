@@ -28,6 +28,7 @@ export interface DropdownProps {
   sx?: SxProps<Theme>;
   selectSx?: SxProps<Theme>;
   fontSize?: number;
+  /** Opens the list on click instead of on mouse-down, so a click-away listener around it (a date picker popup) does not close first */
   openOnClick?: boolean;
 }
 
@@ -51,6 +52,7 @@ export function Dropdown({
   const clickToOpen = openOnClick
     ? {
         open,
+        // Mouse-down is ignored; the keyboard still opens it
         onOpen: (event: React.SyntheticEvent) =>
           event.type === "keydown" && setOpen(true),
         onClose: () => setOpen(false),
