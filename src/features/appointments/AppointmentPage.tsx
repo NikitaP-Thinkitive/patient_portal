@@ -12,7 +12,7 @@ import {
 import { RescheduleDrawer } from "./components/RescheduleDrawer";
 import { BookAgainDrawer } from "./components/BookAgainDrawer";
 import { appointmentStyles as styles } from "./appointments.styles";
-import { Dropdown } from "../../common-components/forms/Dropdown";
+import { Dropdown } from "../../common-components/forms/Dropdown"; 
 import {
   appointmentProviderOptions,
   appointments,
@@ -169,9 +169,7 @@ export default function AppointmentPage() {
               key={`${item.month}-${item.day}-${item.title}`}
               appointment={item}
               onBookAgain={() => setRebookAppointment(item)}
-              onSummary={() =>
-                navigate("/patient-portal/visit-summary-0902.html")
-              }
+              onSummary={() => navigate("/patient-portal/visit-summary-0902")}
             />
           ))}
         </>
@@ -208,7 +206,7 @@ function select(
       options={options.map((option) => ({ label: option, value: option }))}
       fullWidth={false}
       fontSize={13}
-      sx={{ minWidth: 150, bgcolor: "#fff" }}
+      sx={{ minWidth: 100, bgcolor: "#fff" }}
     />
   );
 }

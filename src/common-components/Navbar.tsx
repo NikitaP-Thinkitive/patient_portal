@@ -117,13 +117,10 @@ export function Navbar({ children }: NavbarProps) {
 
   const location = useLocation();
 
-  // Sidebar account dropdown
   const [accountAnchor, setAccountAnchor] = useState<HTMLElement | null>(null);
 
-  // Patient records dropdown
   const [patientAnchor, setPatientAnchor] = useState<HTMLElement | null>(null);
 
-  // Currently selected patient
   const [selectedPatient, setSelectedPatient] = useState<PatientRecord>(
     PATIENT_RECORDS[0],
   );
@@ -157,7 +154,6 @@ export function Navbar({ children }: NavbarProps) {
         bgcolor: "#F7F9FC",
       }}
     >
-      {/* LEFT PATIENT SIDEBAR */}
       <Box
         component="aside"
         sx={{
@@ -170,7 +166,6 @@ export function Navbar({ children }: NavbarProps) {
           borderRight: "1px solid #DCE3ED",
         }}
       >
-        {/* Logo */}
         <Box
           component={Link}
           to="/patient-portal/home"
@@ -206,7 +201,6 @@ export function Navbar({ children }: NavbarProps) {
           </Typography>
         </Box>
 
-        {/* Menu heading */}
         <Typography
           sx={{
             px: 3,
@@ -222,7 +216,6 @@ export function Navbar({ children }: NavbarProps) {
           MENU
         </Typography>
 
-        {/* Navigation items */}
         <Box
           component="nav"
           aria-label="Patient portal"
@@ -294,7 +287,6 @@ export function Navbar({ children }: NavbarProps) {
           })}
         </Box>
 
-        {/* Sidebar bottom profile */}
         <Divider sx={{ mx: 1.5 }} />
 
         <Box
@@ -362,7 +354,6 @@ export function Navbar({ children }: NavbarProps) {
         </Box>
       </Box>
 
-      {/* RIGHT CONTENT AREA */}
       <Box
         sx={{
           minWidth: 0,
@@ -372,7 +363,6 @@ export function Navbar({ children }: NavbarProps) {
           flexDirection: "column",
         }}
       >
-        {/* TOP HEADER */}
         <Box
           component="header"
           sx={{
@@ -386,7 +376,6 @@ export function Navbar({ children }: NavbarProps) {
             borderBottom: "1px solid #DCE3ED",
           }}
         >
-          {/* PATIENT PROFILE DROPDOWN TRIGGER */}
           <ButtonBase
             onClick={openPatientMenu}
             aria-haspopup="true"
@@ -458,7 +447,6 @@ export function Navbar({ children }: NavbarProps) {
             />
           </ButtonBase>
 
-          {/* PATIENT RECORDS DROPDOWN */}
           <Menu
             anchorEl={patientAnchor}
             open={Boolean(patientAnchor)}
@@ -497,7 +485,6 @@ export function Navbar({ children }: NavbarProps) {
               },
             }}
           >
-            {/* Dropdown heading */}
             <Box sx={{ px: 2, pt: 1.5, pb: 0.8 }}>
               <Typography
                 sx={{
@@ -512,7 +499,6 @@ export function Navbar({ children }: NavbarProps) {
               </Typography>
             </Box>
 
-            {/* Patient records */}
             {PATIENT_RECORDS.map((patient) => {
               const selected = selectedPatient.id === patient.id;
 
@@ -578,7 +564,6 @@ export function Navbar({ children }: NavbarProps) {
             })}
           </Menu>
 
-          {/* RIGHT HEADER ACTIONS */}
           <Box
             sx={{
               display: "flex",
@@ -586,7 +571,6 @@ export function Navbar({ children }: NavbarProps) {
               gap: 1,
             }}
           >
-            {/* Due amount */}
             <Box
               sx={{
                 height: 40,
@@ -625,7 +609,6 @@ export function Navbar({ children }: NavbarProps) {
               </Box>
             </Box>
 
-            {/* Notifications */}
             <IconButton
               aria-label="Notifications"
               size="small"
@@ -644,7 +627,6 @@ export function Navbar({ children }: NavbarProps) {
           </Box>
         </Box>
 
-        {/* MAIN PAGE CONTENT */}
         <Box
           component="main"
           sx={{

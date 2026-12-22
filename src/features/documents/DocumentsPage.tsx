@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import { Plus } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Card } from "../../common-components/forms/Card";
 import { SearchBar } from "../../common-components/Seachbar";
 import { ReusableTable } from "../../common-components/ReusableTable";
@@ -15,6 +15,9 @@ export default function DocumentsPage() {
   const [search, setSearch] = useState("");
   const [open, setOpen] = useState(false);
   const navigate = useNavigate();
+  const location = useLocation();
+  const coverageUploadRoute =
+    location.pathname === "/patient-portal/documents-upload-card";
   const filtered = useMemo(
     () =>
       documents.filter((row) =>
@@ -97,8 +100,12 @@ export default function DocumentsPage() {
         </Box>
       </Card>
       <UploadDocumentDrawer
-        open={open}
-        onClose={() => setOpen(false)}
+        open={open || coverageUploadRoute}
+        initialType={coverageUploadRoute ? "coverage" : undefined}
+        onClose={() => {
+          setOpen(false);
+          if (coverageUploadRoute) navigate("/patient-portal/documents");
+        }}
         onSave={addDocument}
       />
     </Box>

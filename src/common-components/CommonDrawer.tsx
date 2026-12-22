@@ -18,7 +18,6 @@ export interface CommonDrawerProps {
   width?: number | string;
   height?: number | string;
   paperSx?: SystemStyleObject<Theme>;
-  /** Shows a back arrow before the title */
   onBack?: () => void;
   bodySx?: SystemStyleObject<Theme>;
 }

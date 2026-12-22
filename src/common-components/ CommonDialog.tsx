@@ -28,7 +28,6 @@ export interface CommonDialogProps {
   contentSx?: SystemStyleObject<Theme>;
   actionsSx?: SystemStyleObject<Theme>;
   contentDividers?: boolean;
-  /** Extra styles for the close (X) button, e.g. to make it a bordered square */
   closeButtonSx?: SystemStyleObject<Theme>;
 }
 

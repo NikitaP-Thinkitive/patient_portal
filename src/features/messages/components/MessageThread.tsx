@@ -8,7 +8,6 @@ import type { Message } from "../messages.types";
 export const MessageThread = ({ messages }: { messages: Message[] }) => {
   const endRef = useRef<HTMLDivElement>(null);
 
-  // Keep the newest message in view
   useEffect(() => {
     endRef.current?.scrollIntoView?.({ block: "end" });
   }, [messages.length]);

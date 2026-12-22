@@ -87,6 +87,11 @@ export const documentsStyles: Record<string, SystemStyleObject<Theme>> = {
   },
   uploadText: { fontSize: 14, fontWeight: 700, color: "#172B4D" },
   uploadSub: { fontSize: 12, color: "#52627A" },
+  uploadField: {
+    "& .MuiOutlinedInput-root": { minHeight: 34, height: 34 },
+    "& .MuiInputBase-input": { py: 0.75, fontSize: 13 },
+    "& .MuiInputLabel-root": { fontSize: 12 },
+  },
   formGrid: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",

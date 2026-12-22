@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Box, Button, Snackbar, Typography } from "@mui/material";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Clock3, Plus } from "lucide-react";
 import { Card } from "../../common-components/forms/Card";
 import { SearchBar } from "../../common-components/Seachbar";
@@ -24,6 +25,8 @@ import { medicationStyles as styles } from "./medications.styles";
 type MedicationTab = "active" | "past" | "pharmacy";
 
 export default function MedicationsPage() {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [tab, setTab] = useState<MedicationTab>("active");
   const [medications, setMedications] = useState(activeMedicationData);
   const [pastMedications] = useState<PastMedication[]>(pastMedicationData);
@@ -37,6 +40,17 @@ export default function MedicationsPage() {
     useState<Medication | null>(null);
   const [pharmacyOpen, setPharmacyOpen] = useState(false);
   const [toast, setToast] = useState("");
+  useEffect(() => {
+    if (location.pathname.includes("medications-refill")) {
+      setTab("active");
+      setSelectedMedication(
+        activeMedicationData.find(
+          (item) => item.repeats !== null && item.repeats > 0,
+        ) ?? null,
+      );
+      setRepeatOpen(true);
+    }
+  }, [location.pathname]);
   const filteredActive = useMemo(
     () =>
       medications.filter((item) =>
@@ -214,7 +228,12 @@ export default function MedicationsPage() {
         medication={selectedMedication}
         medications={medications}
         pharmacy={pharmacy}
-        onClose={() => setRepeatOpen(false)}
+        onClose={() => {
+          setRepeatOpen(false);
+          if (location.pathname.includes("medications-refill")) {
+            navigate("/patient-portal/medications");
+          }
+        }}
         onSubmit={submitRepeat}
         onChangePharmacy={() => setPharmacyOpen(true)}
       />

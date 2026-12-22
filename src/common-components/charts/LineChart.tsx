@@ -57,18 +57,15 @@ export function LineChart({
 }: LineChartProps) {
   const lastIndex = data.length - 1;
 
-  // With `inset` the bottom axis becomes a number line (0, 1, 2 ...) with half a
-  // step of room at each end; the real labels are looked up by position.
+
   const rows = inset
     ? data.map((row, index) => ({ ...row, __index: index }))
     : data;
   const labelAt = (value: number | string) =>
     String(data[Number(value)]?.[xAxisKey] ?? "");
 
-  // Tick marks are removed only when the caller asks for tighter axes
   const customAxes = xTickMargin !== undefined || yTickMargin !== undefined;
 
-  // A custom dot is only needed when the caller wants a different size or a ring
   const customDot = lastDotRadius !== undefined || dotRing !== undefined;
 
   const renderDot = (color: string, key: string) => {
@@ -194,7 +191,6 @@ export function LineChart({
     </ResponsiveContainer>
   );
 
-  // Only the chart: no card frame, title or "no data" box
   if (bare) {
     return <div style={{ width: "100%", height }}>{chart}</div>;
   }

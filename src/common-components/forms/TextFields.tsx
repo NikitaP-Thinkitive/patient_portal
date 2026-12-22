@@ -7,7 +7,6 @@ export interface TextFieldProp extends Omit<
   "label" | "inputProps" | "InputProps" | "SelectProps"
 > {
   label?: string;
-  /** Compatibility props used by existing form fields while components migrate to slotProps. */
   inputProps?: Record<string, unknown>;
   InputProps?: Record<string, unknown>;
   SelectProps?: Record<string, unknown>;

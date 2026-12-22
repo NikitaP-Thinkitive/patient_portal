@@ -13,7 +13,6 @@ import type { ClinicMember } from "./messages.types";
 export default function MessagesPage() {
   const messages = useMessages();
   const newMessage = useNewMessage();
-  // Small screens show either the list or the open conversation
   const [mobileOpen, setMobileOpen] = useState(false);
   const [toast, setToast] = useState("");
 
