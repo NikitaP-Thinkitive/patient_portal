@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Clock3, Plus } from "lucide-react";
 import { Card } from "../../common-components/forms/Card";
 import { StatusTabs } from "../../common-components/StatusTabs";
@@ -10,6 +10,7 @@ import { getHistoryColumns } from "./patientHistory.columns";
 import { initialHistory, tabMeta } from "./patientHistory.mockData";
 import type { HistoryRecord, HistoryTab } from "./patientHistory.types";
 import { patientHistoryStyles as styles } from "./patientHistory.styles";
+import { Buttons } from "../../common-components/buttons/Buttons";
 
 export default function PatientHistoryPage() {
   const [tab, setTab] = useState<HistoryTab>("conditions");
@@ -74,14 +75,14 @@ export default function PatientHistoryPage() {
             }}
             placeholder={tabMeta[tab].search}
           />
-          <Button
+          <Buttons
             variant="contained"
             startIcon={<Plus size={16} />}
             onClick={() => setOpen(true)}
             sx={styles.addButton}
           >
             {tabMeta[tab].add}
-          </Button>
+          </Buttons>
         </Box>
         {pending > 0 && (
           <Box sx={styles.notice}>

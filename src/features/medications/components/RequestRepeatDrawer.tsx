@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Box, Button, Radio, Typography } from "@mui/material";
+import { Box, Radio, Typography } from "@mui/material";
 import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { Clock3, MapPin, Send } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
 import type { Medication, Pharmacy } from "../medications.types";
 import { medicationDialogStyles as styles } from "./medicationDialogs.styles";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function RequestRepeatDrawer({
   open,
@@ -41,14 +42,14 @@ export function RequestRepeatDrawer({
       bodySx={{ p: 2.5 }}
       actions={
         <>
-          <Button
+          <Buttons
             onClick={onClose}
             variant="outlined"
             sx={{ textTransform: "none" }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={onSubmit}
             disabled={!selectedId}
             startIcon={<Send size={15} />}
@@ -56,7 +57,7 @@ export function RequestRepeatDrawer({
             sx={{ textTransform: "none", bgcolor: "#4267B2" }}
           >
             Request repeat
-          </Button>
+          </Buttons>
         </>
       }
     >
@@ -105,12 +106,12 @@ export function RequestRepeatDrawer({
             {pharmacy.address}
           </Typography>
         </Box>
-        <Button
+        <Buttons
           onClick={onChangePharmacy}
           sx={{ textTransform: "none", color: "#4267B2" }}
         >
           Change
-        </Button>
+        </Buttons>
       </Box>
       <Typography sx={{ ...styles.sectionLabel, mt: 2 }}>
         ANYTHING YOUR PROVIDER SHOULD KNOW?

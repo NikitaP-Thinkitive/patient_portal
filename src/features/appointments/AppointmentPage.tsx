@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Plus } from "lucide-react";
 import { StatusTabs } from "../../common-components/StatusTabs";
 import { BookingDrawer } from "../homes/components/BookingDrawer";
@@ -18,6 +18,7 @@ import {
   appointments,
   pastVisits,
 } from "./appointments.mockData";
+import { Buttons } from "../../common-components/buttons/Buttons";
 
 export default function AppointmentPage() {
   const navigate = useNavigate();
@@ -128,14 +129,14 @@ export default function AppointmentPage() {
             </>
           )}
         </Box>
-        <Button
+        <Buttons
           variant="contained"
           startIcon={<Plus size={16} />}
           onClick={() => setBookingOpen(true)}
           sx={styles.primaryButton}
         >
           Book appointment
-        </Button>
+        </Buttons>
       </Box>
       {tab === "upcoming" ? (
         <>

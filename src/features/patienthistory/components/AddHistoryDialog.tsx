@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { Box, MenuItem, Typography } from "@mui/material";
 import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import { historyNameOptions, tabMeta } from "../patientHistory.mockData";
 import type { HistoryRecord, HistoryTab } from "../patientHistory.types";
 import { addHistoryDialogStyles as styles } from "../patientHistory.styles";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 export function AddHistoryDialog({
   open,
   tab,
@@ -79,7 +80,7 @@ export function AddHistoryDialog({
       contentSx={{ pt: 2 }}
       actions={
         <>
-          <Button
+          <Buttons
             onClick={onClose}
             variant="outlined"
             sx={{
@@ -89,15 +90,15 @@ export function AddHistoryDialog({
             }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={submit}
             disabled={!name.trim()}
             variant="contained"
             sx={{ textTransform: "none", bgcolor: "#4267B2" }}
           >
             Save
-          </Button>
+          </Buttons>
         </>
       }
     >

@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from "react";
-import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { Box, MenuItem, Typography } from "@mui/material";
 import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import { FileUploadTile } from "../../../common-components/FileUploadTile";
 import type { Medication } from "../medications.types";
 import { medicationDialogStyles as styles } from "./medicationDialogs.styles";
 import { medicationNameOptions } from "../medications.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function AddMedicationDialog({
   open,
@@ -62,7 +63,7 @@ export function AddMedicationDialog({
       contentSx={{ pt: 2 }}
       actions={
         <>
-          <Button
+          <Buttons
             onClick={close}
             variant="outlined"
             sx={{
@@ -72,31 +73,31 @@ export function AddMedicationDialog({
             }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={save}
             disabled={mode === "type" ? !medicine : !fileName}
             variant="contained"
             sx={{ textTransform: "none", bgcolor: "#4267B2" }}
           >
             Save
-          </Button>
+          </Buttons>
         </>
       }
     >
       <Box sx={styles.tabs}>
-        <Button
+        <Buttons
           onClick={() => setMode("type")}
           sx={mode === "type" ? styles.activeTab : styles.inactiveTab}
         >
           Type it in
-        </Button>
-        <Button
+        </Buttons>
+        <Buttons
           onClick={() => setMode("photo")}
           sx={mode === "photo" ? styles.activeTab : styles.inactiveTab}
         >
           Upload a photo
-        </Button>
+        </Buttons>
       </Box>
       {mode === "type" ? (
         <Box sx={styles.grid}>

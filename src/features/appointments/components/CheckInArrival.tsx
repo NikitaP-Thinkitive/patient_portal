@@ -1,8 +1,9 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { MapPin } from "lucide-react";
 import { Card } from "../../../common-components/forms/Card";
 import { arrivalStyles as styles } from "./style.styles";
 import { visitFlowMock as visit } from "../appointments.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function CheckInArrival({ onArrived }: { onArrived: () => void }) {
   return (
@@ -34,7 +35,7 @@ export function CheckInArrival({ onArrived }: { onArrived: () => void }) {
             <Typography sx={{ color: "#52627A", fontSize: 13 }}>
               Once you are inside the clinic.
             </Typography>
-            <Button
+            <Buttons
               fullWidth
               variant="contained"
               startIcon={<MapPin size={16} />}
@@ -42,12 +43,12 @@ export function CheckInArrival({ onArrived }: { onArrived: () => void }) {
               sx={styles.primary}
             >
               I’m here
-            </Button>
+            </Buttons>
           </Box>
         </Box>
-        <Button onClick={onArrived} sx={styles.link}>
+        <Buttons onClick={onArrived} sx={styles.link}>
           Replied HERE? See your check-in　›
-        </Button>
+        </Buttons>
       </Box>
     </Card>
   );

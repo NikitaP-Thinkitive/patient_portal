@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Box, Button, Radio, Typography } from "@mui/material";
+import { Box, Radio, Typography } from "@mui/material";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import type { Pharmacy } from "../medications.types";
 import { pharmacyData } from "../medications.mockData";
 import { medicationDialogStyles as styles } from "./medicationDialogs.styles";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function ChoosePharmacyDialog({
   open,
@@ -29,14 +30,14 @@ export function ChoosePharmacyDialog({
       contentSx={{ pt: 1.5 }}
       actions={
         <>
-          <Button
+          <Buttons
             onClick={onClose}
             variant="outlined"
             sx={{ textTransform: "none" }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={() =>
               onSave(
                 pharmacyData.find((item) => item.id === selected) ?? current,
@@ -46,7 +47,7 @@ export function ChoosePharmacyDialog({
             sx={{ textTransform: "none", bgcolor: "#4267B2" }}
           >
             Save pharmacy
-          </Button>
+          </Buttons>
         </>
       }
     >

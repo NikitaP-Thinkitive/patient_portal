@@ -1,11 +1,13 @@
 import type { ReactNode } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { ArrowLeft, Download } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Card } from "../../common-components/forms/Card";
 import { visitSummaryStyles as styles } from "./appointments.styles";
 import { downloadVisitSummaryPdf } from "./downloadVisitSummaryPdf";
 import { visitSummaryMock as summary } from "./appointments.mockData";
+import { Buttons as Button } from "../../common-components/buttons/Buttons";
+
 export default function VisitSummaryPage() {
   const navigate = useNavigate();
   return (

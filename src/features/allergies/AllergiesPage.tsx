@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Clock3, Plus } from "lucide-react";
 import { Card } from "../../common-components/forms/Card";
 import { SearchBar } from "../../common-components/Seachbar";
@@ -12,6 +12,7 @@ import { allergyColumns } from "./allergies.columns";
 import type { AllergyRecord } from "./allergies.types";
 import { initialAllergies } from "./allergies.mockData";
 import { allergyStyles as styles } from "./allergies.styles";
+import { Buttons } from "../../common-components/buttons/Buttons";
 
 export default function AllergiesPage() {
   const [allergies, setAllergies] = useState<AllergyRecord[]>(initialAllergies);
@@ -71,14 +72,14 @@ export default function AllergiesPage() {
             }}
             placeholder="Search allergies"
           />
-          <Button
+          <Buttons
             variant="contained"
             startIcon={<Plus size={16} />}
             onClick={() => setDialogOpen(true)}
             sx={styles.addButton}
           >
             Add allergy
-          </Button>
+          </Buttons>
         </Box>
         {pendingCount > 0 && (
           <Box sx={styles.notice}>

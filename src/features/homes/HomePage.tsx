@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 import {
   CalendarDays,
@@ -34,6 +34,7 @@ import {
   mockAllergies,
   mockHomeSummary,
 } from "./home.mock";
+import { Buttons } from "../../common-components/buttons/Buttons";
 
 const goPaths = {
   appointments: "/patient-portal/appointments",
@@ -112,14 +113,14 @@ export default function HomePage() {
               10:50 AM.
             </Box>
 
-            <Button
+            <Buttons
               variant="contained"
               startIcon={<Video size={16} />}
               onClick={() => navigate(goPaths.videoVisit)}
               sx={homeStyles.primaryButton}
             >
               Pay and join
-            </Button>
+            </Buttons>
           </Card>
 
           <Card
@@ -133,13 +134,13 @@ export default function HomePage() {
               </Box>
             }
             actions={
-              <Button
+              <Buttons
                 onClick={() => navigate(goPaths.appointments)}
                 sx={homeStyles.linkButton}
               >
                 All appointments
                 <ChevronRight size={16} />
-              </Button>
+              </Buttons>
             }
           >
             {mockUpcomingVisits.map((visit) => (
@@ -166,13 +167,13 @@ export default function HomePage() {
                 </Box>
               }
               actions={
-                <Button
+                <Buttons
                   onClick={() => navigate(goPaths.orders)}
                   sx={homeStyles.linkButton}
                 >
                   Orders
                   <ChevronRight size={16} />
-                </Button>
+                </Buttons>
               }
             >
               {mockLabResults.map((result) => (
@@ -205,13 +206,13 @@ export default function HomePage() {
                 </Box>
               }
               actions={
-                <Button
+                <Buttons
                   onClick={() => navigate(goPaths.medications)}
                   sx={homeStyles.linkButton}
                 >
                   All medications
                   <ChevronRight size={16} />
-                </Button>
+                </Buttons>
               }
             >
               {mockMedications.map((medication) => (
@@ -246,7 +247,7 @@ export default function HomePage() {
               care queue.
             </Typography>
 
-            <Button
+            <Buttons
               fullWidth
               variant="contained"
               startIcon={<Plus size={16} />}
@@ -254,9 +255,9 @@ export default function HomePage() {
               sx={homeStyles.primaryButton}
             >
               Book appointment
-            </Button>
+            </Buttons>
 
-            <Button
+            <Buttons
               fullWidth
               variant="outlined"
               startIcon={<Clock3 size={16} />}
@@ -264,7 +265,7 @@ export default function HomePage() {
               sx={homeStyles.secondaryButton}
             >
               Urgent care today
-            </Button>
+            </Buttons>
           </Card>
 
           <Card
@@ -297,12 +298,12 @@ export default function HomePage() {
             sx={homeStyles.allergyCard}
             title={<Box sx={homeStyles.cardTitle}>⚠ Allergies</Box>}
             actions={
-              <Button
+              <Buttons
                 onClick={() => navigate("/patient-portal/allergies")}
                 sx={homeStyles.linkButton}
               >
                 View all
-              </Button>
+              </Buttons>
             }
           >
             <Box sx={homeStyles.allergyTags}>

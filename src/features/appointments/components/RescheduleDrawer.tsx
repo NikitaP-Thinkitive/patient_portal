@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
 import { rescheduleStyles as styles } from "./style.styles";
@@ -8,6 +8,7 @@ import {
   calendarDaysForMonth,
   rescheduleTimeOptions,
 } from "../appointments.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function RescheduleDrawer({
   open,
@@ -38,21 +39,21 @@ export function RescheduleDrawer({
             Still needed: {day ? "✅ a date" : "◯ a date"}　
             {time ? "✅ a time" : "◯ a time"}
           </Typography>
-          <Button
+          <Buttons
             onClick={onClose}
             variant="outlined"
             sx={{ textTransform: "none" }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             disabled={!day || !time}
             onClick={onConfirm}
             variant="contained"
             sx={{ textTransform: "none", bgcolor: "#6EA9F7" }}
           >
             Confirm new time
-          </Button>
+          </Buttons>
         </Box>
       }
     >
@@ -75,7 +76,7 @@ export function RescheduleDrawer({
           >
             <b>{appointmentMonths[month]}</b>
             <Box>
-              <Button
+              <Buttons
                 size="small"
                 onClick={() => {
                   setMonth(0);
@@ -83,8 +84,8 @@ export function RescheduleDrawer({
                 }}
               >
                 <ChevronLeft size={16} />
-              </Button>
-              <Button
+              </Buttons>
+              <Buttons
                 size="small"
                 onClick={() => {
                   setMonth(1);
@@ -92,7 +93,7 @@ export function RescheduleDrawer({
                 }}
               >
                 <ChevronRight size={16} />
-              </Button>
+              </Buttons>
             </Box>
           </Box>
           <Box sx={styles.days}>
@@ -105,7 +106,7 @@ export function RescheduleDrawer({
               </Typography>
             ))}
             {days.map((n) => (
-              <Button
+              <Buttons
                 key={n}
                 onClick={() => {
                   setDay(n);
@@ -123,7 +124,7 @@ export function RescheduleDrawer({
                 }}
               >
                 {n}
-              </Button>
+              </Buttons>
             ))}
           </Box>
         </Box>
@@ -135,14 +136,14 @@ export function RescheduleDrawer({
           {day ? (
             <Box sx={styles.times}>
               {rescheduleTimeOptions.map((t) => (
-                <Button
+                <Buttons
                   key={t}
                   variant={time === t ? "contained" : "outlined"}
                   onClick={() => setTime(t)}
                   sx={{ minHeight: 39, textTransform: "none", fontWeight: 600 }}
                 >
                   {t}
-                </Button>
+                </Buttons>
               ))}
             </Box>
           ) : (

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from "react";
-import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { Box, MenuItem, Typography } from "@mui/material";
 import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { ChevronLeft, ChevronRight, Clock3 } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
@@ -8,6 +8,7 @@ import {
   bookingTimeOptions,
   calendarDaysForMonth,
 } from "../../appointments/appointments.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function BookingDrawer({
   open,
@@ -46,7 +47,7 @@ export function BookingDrawer({
             Still needed: {day ? "" : "◯ a date　"}
             {time ? "" : "◯ a time　"}◯ a description
           </Typography>
-          <Button
+          <Buttons
             onClick={onClose}
             variant="outlined"
             sx={{
@@ -56,15 +57,15 @@ export function BookingDrawer({
             }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={onSubmit}
             variant="contained"
             disabled={!day || !time}
             sx={{ textTransform: "none", bgcolor: "#6EA9F7" }}
           >
             Book appointment
-          </Button>
+          </Buttons>
         </Box>
       }
     >
@@ -160,7 +161,7 @@ export function BookingDrawer({
           >
             <b>{monthName}</b>
             <Box>
-              <Button
+              <Buttons
                 size="small"
                 onClick={() => {
                   setMonth(0);
@@ -168,8 +169,8 @@ export function BookingDrawer({
                 }}
               >
                 <ChevronLeft size={16} />
-              </Button>
-              <Button
+              </Buttons>
+              <Buttons
                 size="small"
                 onClick={() => {
                   setMonth(1);
@@ -177,7 +178,7 @@ export function BookingDrawer({
                 }}
               >
                 <ChevronRight size={16} />
-              </Button>
+              </Buttons>
             </Box>
           </Box>
           <Box
@@ -197,7 +198,7 @@ export function BookingDrawer({
               </Typography>
             ))}
             {days.map((d) => (
-              <Button
+              <Buttons
                 key={d}
                 onClick={() => {
                   setDay(d);
@@ -227,7 +228,7 @@ export function BookingDrawer({
                     }}
                   />
                 ) : null}
-              </Button>
+              </Buttons>
             ))}
           </Box>
         </Box>
@@ -236,14 +237,14 @@ export function BookingDrawer({
           {day ? (
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, mt: 2 }}>
               {bookingTimeOptions.map((t) => (
-                <Button
+                <Buttons
                   key={t}
                   variant={time === t ? "contained" : "outlined"}
                   onClick={() => setTime(t)}
                   sx={{ textTransform: "none" }}
                 >
                   {t}
-                </Button>
+                </Buttons>
               ))}
             </Box>
           ) : (

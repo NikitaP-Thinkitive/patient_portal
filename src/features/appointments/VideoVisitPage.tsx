@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import {
   CalendarDays,
@@ -13,6 +13,7 @@ import { Card } from "../../common-components/forms/Card";
 import { StatusBadge } from "../../common-components/StatusBadge";
 import { videoVisitStyles as styles } from "./appointments.styles";
 import { videoVisitMock as visit } from "./appointments.mockData";
+import { Buttons as Button } from "../../common-components/buttons/Buttons";
 
 export default function VideoVisitPage() {
   const navigate = useNavigate();

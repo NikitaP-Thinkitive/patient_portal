@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { Box, MenuItem, Typography } from "@mui/material";
 import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import { addAllergyStyles as styles } from "./AddAllergyDialog.styles";
@@ -9,6 +9,7 @@ import {
   allergySeverityOptions,
   allergyTypeOptions,
 } from "../allergies.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export type AllergyDraft = Omit<AllergyRecord, "status"> & {
   status: "Pending";
@@ -63,7 +64,7 @@ export function AddAllergyDialog({
       contentSx={{ pt: 2 }}
       actions={
         <>
-          <Button
+          <Buttons
             onClick={close}
             variant="outlined"
             sx={{
@@ -73,15 +74,15 @@ export function AddAllergyDialog({
             }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={save}
             disabled={!name.trim() || !type || !severity}
             variant="contained"
             sx={{ textTransform: "none", bgcolor: "#4267B2" }}
           >
             Save
-          </Button>
+          </Buttons>
         </>
       }
     >

@@ -1,9 +1,10 @@
-import { Box, Button } from "@mui/material";
+import { Box } from "@mui/material";
 import { Pill } from "lucide-react";
 import type { TableColumn } from "../../common-components/ReusableTable";
 import { StatusBadge } from "../../common-components/StatusBadge";
 import type { Medication, PastMedication } from "./medications.types";
 import { medicationColumnStyles as styles } from "./medications.columns.styles";
+import { Buttons } from "../../common-components/buttons/Buttons";
 
 export const getActiveMedicationColumns = (
   onRequestRepeat: (medication: Medication) => void,
@@ -55,9 +56,9 @@ export const getActiveMedicationColumns = (
     width: "12%",
     render: (row) =>
       row.repeats ? (
-        <Button onClick={() => onRequestRepeat(row)} sx={styles.action}>
+        <Buttons onClick={() => onRequestRepeat(row)} sx={styles.action}>
           Request repeat
-        </Button>
+        </Buttons>
       ) : (
         "—"
       ),
