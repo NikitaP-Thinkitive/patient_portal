@@ -119,8 +119,34 @@ export function UploadDocumentDrawer({
         </>
       ) : (
         <>
-          {selected.id === "coverage" ? (
-            <>
+          <Typography
+            sx={{ fontSize: 12, fontWeight: 600, color: "#52627A", mb: 1 }}
+          >
+            {selected.label} — front
+          </Typography>
+          <FileUploadTile
+            label={selected.label}
+            uploadText="Upload or take a photo"
+            helperText="Attaches a sample for this demo"
+            accept="image/*,.pdf"
+          />
+          {selected.id === "id" && (
+            <Box sx={styles.formGrid}>
+              {[
+                "Type of ID",
+                "ID number",
+                "Name",
+                "Date of birth",
+                "Expires",
+              ].map((label, index) => (
+                <Box key={label} sx={{ mt: 2 }}>
+                  <TextFields label={label} required={index < 2} size="small" />
+                </Box>
+              ))}
+            </Box>
+          )}
+          {selected.id === "coverage" && (
+            <Box sx={{ mt: 2 }}>
               <Typography
                 sx={{
                   fontSize: 11,

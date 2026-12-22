@@ -21,7 +21,10 @@ interface VitalHistoryTableProps {
  * The design does not show it, so it is hidden on screen but still read out
  * by screen readers (a chart on its own is not accessible).
  */
-export function VitalHistoryTable({ config, readings }: VitalHistoryTableProps) {
+export function VitalHistoryTable({
+  config,
+  readings,
+}: VitalHistoryTableProps) {
   const { title, series, unit, decimals } = config;
   const newestFirst = [...readings].reverse();
 

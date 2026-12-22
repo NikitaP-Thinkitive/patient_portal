@@ -81,7 +81,6 @@ const FunnelChart = ({
         <div style={{ width: "100%", height }}>
           <ResponsiveContainer width="100%" height="100%">
             <FunnelCharts>
-
               <Funnel
                 data={data}
                 dataKey="value"

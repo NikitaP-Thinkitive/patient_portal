@@ -159,7 +159,6 @@ const StackedBarChart = ({
                 </>
               )}
 
-
               {showLegend && (
                 <Legend
                   itemSorter={null}

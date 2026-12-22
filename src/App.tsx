@@ -16,6 +16,11 @@ import BillingPage from "./features/billing/BillingPage";
 import BillingInvoicePage from "./features/billing/BillingInvoicePage";
 import AccountInfoPage from "./features/accountinfo/AccountInfoPage";
 import VitalsPage from "./features/vitals/VitalsPage";
+import FormsPage from "./features/forms/FormsPage";
+import FillFormPage from "./features/forms/FillFormPage";
+import ViewFormPage from "./features/forms/ViewFormPage";
+import ConsentPage from "./features/forms/ConsentPage";
+import SurveyPage from "./features/forms/SurveyPage";
 
 function App() {
   return (
@@ -134,6 +139,20 @@ function App() {
             element={<BillingInvoicePage />}
           />
           <Route path="/patient-portal/vitals" element={<VitalsPage />} />
+          <Route path="/patient-portal/forms" element={<FormsPage />} />
+          <Route path="/patient-portal/forms/survey" element={<SurveyPage />} />
+          <Route
+            path="/patient-portal/forms/consent-to-treatment"
+            element={<ConsentPage />}
+          />
+          <Route
+            path="/patient-portal/forms/:formId"
+            element={<FillFormPage />}
+          />
+          <Route
+            path="/patient-portal/forms/:formId/view"
+            element={<ViewFormPage />}
+          />
           <Route path="/patient-portal/*" element={null} />
           <Route
             path="*"

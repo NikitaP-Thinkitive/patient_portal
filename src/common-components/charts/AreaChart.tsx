@@ -82,7 +82,6 @@ export function AreaChart({
           tick={{ fill: "#64748B", fontSize: 12 }}
         />
 
-
         {showLegend && <Legend />}
 
         {areaKeys.map((key, index) => (
@@ -180,9 +179,7 @@ export function AreaChart({
           No chart data available
         </div>
       ) : (
-        <div style={{ width: "100%", height }}>
-          {chart}
-        </div>
+        <div style={{ width: "100%", height }}>{chart}</div>
       )}
     </div>
   );

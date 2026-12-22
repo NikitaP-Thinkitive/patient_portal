@@ -27,12 +27,7 @@ export type VitalField =
   | "spo2";
 
 export type VitalKey =
-  | "bloodPressure"
-  | "pulse"
-  | "weight"
-  | "bmi"
-  | "temperature"
-  | "oxygen";
+  "bloodPressure" | "pulse" | "weight" | "bmi" | "temperature" | "oxygen";
 
 /** Everything the vitals page shows. */
 export interface VitalsData {

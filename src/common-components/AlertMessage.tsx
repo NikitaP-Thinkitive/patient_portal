@@ -1,8 +1,9 @@
 import { Alert, type AlertProps } from "@mui/material";
+import type { ReactNode } from "react";
 
 export interface AlertMessageProps extends Omit<AlertProps, "severity"> {
   severity?: "success" | "error" | "warning" | "info";
-  message: string;
+  message: ReactNode;
 }
 
 export const AlertMessage = ({

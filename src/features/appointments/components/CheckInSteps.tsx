@@ -2,18 +2,25 @@ import { Box } from "@mui/material";
 import { Check } from "lucide-react";
 import { checkInStepsStyles as styles } from "./style.styles";
 
-export function CheckInSteps({ current }: { current: 1 | 2 | 3 }) {
+interface CheckInStepsProps {
+  /** The active step, from 1. One past the last marks every step as done */
+  current: number;
+  /** Three step names */
+  steps?: string[];
+}
+
+export function CheckInSteps({
+  current,
+  steps = ["Pre-check-in", "Arrive", "Room"],
+}: CheckInStepsProps) {
   return (
     <Box sx={styles.wrap}>
-      {["Pre-check-in", "Arrive", "Room"].map((label, index) => {
+      {steps.map((label, index) => {
         const step = index + 1;
         const done = step < current;
         const active = step === current;
         return (
-          <Box
-            key={label}
-            sx={{ ...styles.step, ...(done ? styles.completed : {}) }}
-          >
+          <Box key={label} sx={[styles.step, done ? styles.completed : {}]}>
             <Box
               sx={{
                 ...styles.circle,
