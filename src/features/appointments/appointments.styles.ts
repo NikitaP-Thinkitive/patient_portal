@@ -341,7 +341,7 @@ export const visitSummaryStyles: Record<string, SystemStyleObject<Theme>> = {
     fontWeight: 600,
     cursor: "pointer",
   },
-  heading: { fontSize: 23, fontWeight: 700, mb: 2 },
+  heading: { fontSize: 23, fontWeight: 600, mb: 2 },
   card: { p: 0, width: "min(100%,832px)", overflow: "hidden" },
   header: {
     display: "flex",

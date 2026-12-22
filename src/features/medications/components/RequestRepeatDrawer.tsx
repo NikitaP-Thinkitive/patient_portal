@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Box, Button, Radio, TextField, Typography } from "@mui/material";
+import { Box, Button, Radio, Typography } from "@mui/material";
+import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { Clock3, MapPin, Send } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
 import type { Medication, Pharmacy } from "../medications.types";

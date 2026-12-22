@@ -1,7 +1,9 @@
 import { useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
-import { ChevronRight, Upload } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
+import { FileUploadTile } from "../../../common-components/FileUploadTile";
+import { TextFields } from "../../../common-components/forms/TextFields";
 import { documentsStyles as styles } from "../documents.styles";
 import { uploadDocumentTypes as types } from "../documents.mockData";
 export function UploadDocumentDrawer({
@@ -107,31 +109,7 @@ export function UploadDocumentDrawer({
           >
             {selected.label} — front
           </Typography>
-          <Box
-            component="label"
-            sx={{
-              ...styles.uploadItem,
-              border: "1px dashed #C8D5E5",
-              borderRadius: 2,
-              bgcolor: "#F8FAFC",
-            }}
-          >
-            <Box sx={styles.uploadIcon}>
-              <Upload size={16} />
-            </Box>
-            <Box>
-              <Typography sx={styles.uploadText}>
-                <Box component="span" sx={{ color: "#4267B2" }}>
-                  Upload
-                </Box>{" "}
-                or take a photo
-              </Typography>
-              <Typography sx={styles.uploadSub}>
-                Attaches a sample for this demo
-              </Typography>
-            </Box>
-            <input type="file" hidden accept="image/*,.pdf" />
-          </Box>
+          <FileUploadTile label={selected.label} uploadText="Upload or take a photo" helperText="Attaches a sample for this demo" accept="image/*,.pdf" />
           {selected.id === "id" && (
             <Box sx={styles.formGrid}>
               {[
@@ -142,27 +120,7 @@ export function UploadDocumentDrawer({
                 "Expires",
               ].map((label, index) => (
                 <Box key={label} sx={{ mt: 2 }}>
-                  <Typography
-                    sx={{
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: "#52627A",
-                      mb: 0.5,
-                    }}
-                  >
-                    {label}
-                    {index < 2 ? " *" : ""}
-                  </Typography>
-                  <input
-                    style={{
-                      width: "100%",
-                      height: 34,
-                      border: "1px solid #DCE4F0",
-                      borderRadius: 8,
-                      padding: "0 10px",
-                      font: "inherit",
-                    }}
-                  />
+                  <TextFields label={label} required={index < 2} size="small" />
                 </Box>
               ))}
             </Box>

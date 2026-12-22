@@ -40,14 +40,14 @@ export const documentsStyles: Record<string, SystemStyleObject<Theme>> = {
     "&:hover": { bgcolor: "#35599F", boxShadow: "none" },
   },
   table: {
-    "& th": { height: 32, color: "#52627A", fontSize: 12, fontWeight: 700 },
-    "& td": { height: 56, color: "#172B4D", fontSize: 13 },
+    "& th": { height: 32, color: "#52627A", fontSize: 13.5, fontWeight: 500 },
+    "& td": { height: 56, color: "#172B4D", fontSize: 13.5,fontWeight:500, },
   },
   documentCell: {
     display: "flex",
     alignItems: "center",
     gap: 1,
-    fontWeight: 700,
+    fontWeight: 500,
     whiteSpace: "nowrap",
   },
   icon: { display: "flex", color: "#4267B2" },

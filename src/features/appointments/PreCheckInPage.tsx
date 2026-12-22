@@ -3,14 +3,14 @@ import { useNavigate } from "react-router-dom";
 import {
   Box,
   Button,
-  Checkbox,
   FormControlLabel,
   Radio,
   RadioGroup,
   Snackbar,
-  TextField,
   Typography,
 } from "@mui/material";
+import { CheckboxField } from "../../common-components/forms/CheckboxField";
+import { TextFields as TextField } from "../../common-components/forms/TextFields";
 import { ChevronLeft } from "lucide-react";
 import { Card } from "../../common-components/forms/Card";
 import { CheckInArrival } from "./components/CheckInArrival";
@@ -141,10 +141,7 @@ function PreCheckInForm({
         ))}
         <Box sx={styles.divider} />
         <Typography sx={styles.label}>Medicines and allergies</Typography>
-        <FormControlLabel
-          control={<Checkbox size="small" />}
-          label="My medicines and allergies in the portal are up to date"
-        />
+        <CheckboxField label="My medicines and allergies in the portal are up to date" />
         <Box sx={styles.actions}>
           <Button
             variant="outlined"

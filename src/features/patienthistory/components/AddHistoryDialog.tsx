@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Box, Button, MenuItem, TextField, Typography } from "@mui/material";
+import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import { historyNameOptions, tabMeta } from "../patientHistory.mockData";
 import type { HistoryRecord, HistoryTab } from "../patientHistory.types";

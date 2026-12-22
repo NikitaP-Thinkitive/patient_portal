@@ -21,15 +21,15 @@ export const vaccineStyles: Record<string, SystemStyleObject<Theme>> = {
     overflow: "hidden",
   },
   table: {
-    "& th": { height: 32, color: "#52627A", fontSize: 12, fontWeight: 700 },
-    "& td": { height: 48, color: "#172B4D", fontSize: 13 },
+    "& th": { height: 32, color: "#52627A", fontSize: 13.5, fontWeight: 500 },
+    "& td": { height: 48, color: "#172B4D", fontSize: 13.5 },
     "& tbody tr:first-of-type": { bgcolor: "#FFFAEB" },
   },
   vaccineCell: {
     display: "flex",
     alignItems: "center",
     gap: 1,
-    fontWeight: 700,
+    fontWeight: 500,
     whiteSpace: "nowrap",
   },
   icon: {

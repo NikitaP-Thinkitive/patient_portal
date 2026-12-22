@@ -3,9 +3,6 @@ import { useLocation, useNavigate } from "react-router-dom";
 import {
   Box,
   Button,
-  FormControl,
-  MenuItem,
-  Select,
   Typography,
 } from "@mui/material";
 import { Plus } from "lucide-react";
@@ -19,6 +16,7 @@ import {
 import { RescheduleDrawer } from "./components/RescheduleDrawer";
 import { BookAgainDrawer } from "./components/BookAgainDrawer";
 import { appointmentStyles as styles } from "./appointments.styles";
+import { Dropdown } from "../../common-components/forms/Dropdown";
 import {
   appointmentProviderOptions,
   appointments,
@@ -207,15 +205,5 @@ function select(
   setValue: (value: string) => void,
   options: string[],
 ) {
-  return (
-    <FormControl size="small" sx={{ minWidth: 150, bgcolor: "#fff" }}>
-      <Select value={value} onChange={(event) => setValue(event.target.value)}>
-        {options.map((option) => (
-          <MenuItem key={option} value={option}>
-            {option}
-          </MenuItem>
-        ))}
-      </Select>
-    </FormControl>
-  );
+  return <Dropdown value={value} onChange={setValue} options={options.map(option => ({label:option,value:option}))} fullWidth={false} fontSize={13} sx={{minWidth:150,bgcolor:'#fff'}} />;
 }

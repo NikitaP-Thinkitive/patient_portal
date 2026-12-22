@@ -65,15 +65,15 @@ export const medicationStyles: Record<string, SystemStyleObject<Theme>> = {
     fontSize: 13,
   },
   table: {
-    "& th": { height: 32, color: "#52627A", fontSize: 12, fontWeight: 700 },
-    "& td": { height: 48, color: "#172B4D", fontSize: 13 },
+    "& th": { height: 32, color: "#52627A", fontSize: 13.5, fontWeight: 500 },
+    "& td": { height: 48, color: "#172B4D", fontSize: 13.5 },
     "& tbody tr:nth-of-type(5)": { bgcolor: "#FFFAEB" },
   },
   medicine: {
     display: "flex",
     alignItems: "center",
     gap: 1,
-    fontWeight: 700,
+    fontWeight: 500,
     whiteSpace: "nowrap",
   },
   pillIcon: {

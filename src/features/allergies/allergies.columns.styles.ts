@@ -5,7 +5,7 @@ export const allergyColumnStyles: Record<string, SystemStyleObject<Theme>> = {
     display: "flex",
     alignItems: "center",
     gap: 1,
-    fontWeight: 700,
+    fontWeight: 500,
     whiteSpace: "nowrap",
   },
   icon: {

@@ -1,5 +1,6 @@
 import { useState, type ReactNode } from "react";
-import { Box, Button, MenuItem, TextField, Typography } from "@mui/material";
+import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import { FileUploadTile } from "../../../common-components/FileUploadTile";
 import type { Medication } from "../medications.types";

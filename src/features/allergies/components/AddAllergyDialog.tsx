@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Box, Button, MenuItem, TextField, Typography } from "@mui/material";
+import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { CommonDialog } from "../../../common-components/ CommonDialog";
 import { addAllergyStyles as styles } from "./AddAllergyDialog.styles";
 import type { AllergyRecord } from "../allergies.types";
