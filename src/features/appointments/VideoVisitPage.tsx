@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { Card } from "../../common-components/forms/Card";
 import { StatusBadge } from "../../common-components/StatusBadge";
-import { videoVisitStyles as styles } from "./videoVisit.styles";
+import { videoVisitStyles as styles } from "./appointments.styles";
+import { videoVisitMock as visit } from "./appointments.mockData";
 
 export default function VideoVisitPage() {
   const navigate = useNavigate();
@@ -29,21 +30,17 @@ export default function VideoVisitPage() {
             </Typography>
           }
         >
-          <Typography sx={styles.visitTitle}>
-            Travel medicine consult · Trip to Peru in November
-          </Typography>
+          <Typography sx={styles.visitTitle}>{visit.title}</Typography>
           <Box sx={styles.detail}>
             <CalendarDays size={15} />
-            Mon, Sep 21, 2026 <Clock3 size={15} />
-            11:00 AM – 11:20 AM <span>⌛ 20 min</span>
+            {visit.date} <Clock3 size={15} />
+            {visit.time} <span>⌛ 20 min</span>
           </Box>
           <Box sx={styles.provider}>
             <Box sx={styles.avatar}>AO</Box>
             <Box>
-              <b>Dr. Amara Okafor</b>
-              <Typography sx={styles.sub}>
-                MD · Family Medicine &amp; Urgent Care
-              </Typography>
+              <b>{visit.provider}</b>
+              <Typography sx={styles.sub}>{visit.specialty}</Typography>
             </Box>
           </Box>
           <Box sx={styles.rule} />
@@ -55,11 +52,11 @@ export default function VideoVisitPage() {
           <Box sx={styles.feeRow}>
             <Box sx={styles.feeIcon}>{paid ? <Check size={16} /> : "2"}</Box>
             <Box sx={{ minWidth: 0, flex: 1 }}>
-              <b>Visit fee $60.00</b>
+              <b>Visit fee {visit.fee}</b>
               <Typography sx={styles.sub}>
                 {paid
                   ? "Payment received. You can join your visit."
-                  : "Travel medicine consult is not covered by Alberta Health Care"}
+                  : visit.feeNote}
               </Typography>
               {!paid && (
                 <Button
@@ -69,7 +66,7 @@ export default function VideoVisitPage() {
                   onClick={() => setPaid(true)}
                   sx={styles.payButton}
                 >
-                  Pay $60.00
+                  Pay {visit.fee}
                 </Button>
               )}
             </Box>

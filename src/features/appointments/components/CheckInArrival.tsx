@@ -1,7 +1,8 @@
 import { Box, Button, Typography } from "@mui/material";
 import { MapPin } from "lucide-react";
 import { Card } from "../../../common-components/forms/Card";
-import { arrivalStyles as styles } from "./CheckInArrival.styles";
+import { arrivalStyles as styles } from "./style.styles";
+import { visitFlowMock as visit } from "../appointments.mockData";
 
 export function CheckInArrival({ onArrived }: { onArrived: () => void }) {
   return (
@@ -20,9 +21,11 @@ export function CheckInArrival({ onArrived }: { onArrived: () => void }) {
             <Typography sx={styles.caption}>Reply to our text</Typography>
             <Box sx={styles.messageBox}>
               <Box sx={styles.message}>
-                Crystal Urgent Care: Hi Marisol, you are booked today at 2:30 PM
-                with Dr. Daniel Reyes. When you arrive, reply HERE. Reply STOP
-                to opt out.<Typography sx={styles.time}>2:20 PM</Typography>
+                {visit.clinic.split(" · ")[0]}: Hi {visit.patient}, you are
+                booked today at {visit.appointmentTime}
+                with {visit.provider}. When you arrive, reply HERE. Reply STOP
+                to opt out.
+                <Typography sx={styles.time}>{visit.smsTime}</Typography>
               </Box>
             </Box>
           </Box>

@@ -1,0 +1,75 @@
+import type { AllergyRecord } from "./allergies.types";
+
+export const initialAllergies: AllergyRecord[] = [
+  {
+    id: "penicillin",
+    name: "Penicillin",
+    type: "Medication",
+    reaction: "Hives",
+    severity: "Severe",
+    onset: "11/20/2024",
+    recorded: "11/22/2024",
+    addedBy: "Dr. Amara Okafor",
+    status: "Approved",
+  },
+  {
+    id: "latex",
+    name: "Latex",
+    type: "Latex",
+    reaction: "Skin rash",
+    severity: "Moderate",
+    onset: "09/02/2024",
+    recorded: "09/05/2024",
+    addedBy: "Dr. Daniel Reyes",
+    status: "Approved",
+  },
+  {
+    id: "sulfa",
+    name: "Sulfa drugs",
+    type: "Medication",
+    reaction: "Rash",
+    severity: "Mild",
+    onset: "03/15/2025",
+    recorded: "03/15/2025",
+    addedBy: "You",
+    status: "Approved",
+  },
+  {
+    id: "shellfish",
+    name: "Shellfish",
+    type: "Food",
+    reaction: "Swelling and itching",
+    severity: "Moderate",
+    onset: "08/28/2026",
+    recorded: "08/28/2026",
+    addedBy: "You",
+    status: "Pending",
+  },
+  {
+    id: "ibuprofen",
+    name: "Ibuprofen",
+    type: "Medication",
+    reaction: "Stomach upset",
+    severity: "Mild",
+    onset: "07/02/2026",
+    recorded: "07/02/2026",
+    addedBy: "You",
+    status: "Denied",
+  },
+];
+export const allergyNameOptions = [
+  "Penicillin",
+  "Latex",
+  "Sulfa drugs",
+  "Shellfish",
+  "Ibuprofen",
+  "Other",
+];
+export const allergyTypeOptions = [
+  "Medication",
+  "Food",
+  "Latex",
+  "Environmental",
+  "Other",
+];
+export const allergySeverityOptions = ["Mild", "Moderate", "Severe"];

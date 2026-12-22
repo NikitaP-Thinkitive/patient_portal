@@ -17,7 +17,8 @@ import { CheckInArrival } from "./components/CheckInArrival";
 import { CheckInRoom } from "./components/CheckInRoom";
 import { CheckInSteps } from "./components/CheckInSteps";
 import { TodayVisitSummary } from "./components/TodayVisitSummary";
-import { precheckStyles as styles } from "./PreCheckInPage.styles";
+import { precheckStyles as styles } from "./appointments.styles";
+import { preCheckInQuestions, visitFlowMock } from "./appointments.mockData";
 
 export default function PreCheckInPage() {
   const navigate = useNavigate();
@@ -82,19 +83,19 @@ function PreCheckInForm({
       <Box sx={styles.body}>
         <Typography sx={styles.intro}>
           Two minutes now means less time at the front desk. Your answers go to
-          Dr. Daniel Reyes before you arrive.
+          {visitFlowMock.provider} before you arrive.
         </Typography>
         <Box sx={styles.divider} />
         <Typography sx={styles.label}>Your details</Typography>
         <Box sx={styles.details}>
           <Box sx={styles.detailItem}>
-            Phone<b>(403) 555-0142</b>
+            Phone<b>{visitFlowMock.phone}</b>
           </Box>
           <Box sx={styles.detailItem}>
-            Email<b>marisol.vega@example.com</b>
+            Email<b>{visitFlowMock.email}</b>
           </Box>
           <Box sx={styles.detailItem}>
-            Alberta Health card<b>PHN ending 6789</b>
+            Alberta Health card<b>{visitFlowMock.healthCard}</b>
           </Box>
         </Box>
         <Button
@@ -121,11 +122,7 @@ function PreCheckInForm({
         />
         <Box sx={styles.divider} />
         <Typography sx={styles.label}>A few quick questions</Typography>
-        {[
-          "Have you had a fever in the last 24 hours?",
-          "Do you have a new cough or trouble breathing?",
-          "Have you travelled outside Canada in the last 14 days?",
-        ].map((question) => (
+        {preCheckInQuestions.map((question) => (
           <Box key={question} sx={styles.question}>
             <Typography>{question}</Typography>
             <RadioGroup row defaultValue="no">

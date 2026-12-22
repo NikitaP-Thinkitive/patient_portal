@@ -2,6 +2,11 @@ import { useState, type ReactNode } from "react";
 import { Box, Button, MenuItem, TextField, Typography } from "@mui/material";
 import { ChevronLeft, ChevronRight, Clock3 } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
+import {
+  appointmentMonths,
+  bookingTimeOptions,
+  calendarDaysForMonth,
+} from "../../appointments/appointments.mockData";
 
 export function BookingDrawer({
   open,
@@ -15,11 +20,8 @@ export function BookingDrawer({
   const [day, setDay] = useState<number | null>(null);
   const [time, setTime] = useState("");
   const [month, setMonth] = useState(0);
-  const monthName = month === 0 ? "September 2026" : "October 2026";
-  const days =
-    month === 0
-      ? Array.from({ length: 30 }, (_, i) => i + 1)
-      : Array.from({ length: 31 }, (_, i) => i + 1);
+  const monthName = appointmentMonths[month];
+  const days = calendarDaysForMonth(month);
   return (
     <CommonDrawer
       open={open}
@@ -232,7 +234,7 @@ export function BookingDrawer({
           <b>Available times</b>
           {day ? (
             <Box sx={{ display: "flex", flexWrap: "wrap", gap: 0.8, mt: 2 }}>
-              {["9:00 AM", "10:30 AM", "1:00 PM", "2:30 PM"].map((t) => (
+              {bookingTimeOptions.map((t) => (
                 <Button
                   key={t}
                   variant={time === t ? "contained" : "outlined"}

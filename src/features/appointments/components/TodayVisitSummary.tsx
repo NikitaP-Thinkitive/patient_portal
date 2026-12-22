@@ -2,7 +2,8 @@ import { Box, Typography } from "@mui/material";
 import { Clock3 } from "lucide-react";
 import { Card } from "../../../common-components/forms/Card";
 import { StatusBadge } from "../../../common-components/StatusBadge";
-import { todayVisitStyles as styles } from "./TodayVisitSummary.styles";
+import { todayVisitStyles as styles } from "./style.styles";
+import { visitFlowMock as visit } from "../appointments.mockData";
 
 export function TodayVisitSummary({ arrived }: { arrived: boolean }) {
   return (
@@ -24,19 +25,19 @@ export function TodayVisitSummary({ arrived }: { arrived: boolean }) {
         <dl>
           <dt>Visit</dt>
           <dd>
-            <b>Follow-up · Sore throat recheck</b>
+            <b>{visit.visit}</b>
           </dd>
           <dt>When</dt>
-          <dd>Today · 2:30 PM</dd>
+          <dd>{visit.visitTime}</dd>
           <dt>Provider</dt>
-          <dd>Dr. Daniel Reyes</dd>
+          <dd>{visit.provider}</dd>
           <dt>Where</dt>
-          <dd>Crystal Urgent Care · Address to be confirmed</dd>
+          <dd>{visit.clinic}</dd>
         </dl>
         {!arrived && (
           <Box sx={styles.note}>
             <Clock3 size={16} />
-            Please arrive by 2:20 PM.
+            Please arrive by {visit.arriveBy}.
           </Box>
         )}
       </Box>
