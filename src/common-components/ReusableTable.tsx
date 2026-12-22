@@ -34,22 +34,18 @@ export interface TableColumn<T> {
   label: string;
   width?: string | number;
   align?: "left" | "center" | "right";
-  /** Also line the header text up with `align` (off by default, so other tables look the same) */
   alignHeader?: boolean;
   render?: (row: T) => ReactNode;
 
   sortable?: boolean;
   filterable?: boolean;
   filterOptions?: TableFilterOption[];
-  /** Something small shown before the header text, e.g. a coloured dot */
   headerPrefix?: ReactNode;
-  /** Keeps the column in place while the others scroll sideways. Needs a pixel `width` */
   sticky?: "left" | "right";
 }
 
 const CHECKBOX_WIDTH = 48;
 
-// Position of a fixed cell: it starts where the fixed columns before it (on the same side) end
 function getStickySx<T>(
   columns: TableColumn<T>[],
   column: TableColumn<T>,
@@ -76,7 +72,6 @@ function getStickySx<T>(
     width: column.width,
     minWidth: column.width,
     maxWidth: column.width,
-    // Only the column next to the scrolling area casts a shadow
     boxShadow:
       index === sameSide.length - 1
         ? `${shadowX}px 0 8px -6px rgba(24,43,70,0.18)`
@@ -98,7 +93,6 @@ interface ReusableTableProps<T> {
   rowsPerPageOptions?: number[];
 
   showSelection?: boolean;
-  /** Pass these to follow or clear the ticked rows from outside; otherwise the table keeps them itself */
   selectedIds?: string[];
   onSelectedIdsChange?: (ids: string[]) => void;
   recordLabel?: string;
@@ -178,7 +172,6 @@ export function ReusableTable<T>({
 
   const totalColumns = columns.length + (showSelection ? 1 : 0);
 
-  // With a fixed left column, the checkbox column has to stay fixed as well
   const checkboxSx =
     showSelection && columns.some((column) => column.sticky === "left")
       ? ({ position: "sticky", left: 0, width: CHECKBOX_WIDTH } as const)
@@ -650,7 +643,6 @@ export function ReusableTable<T>({
                           sx={{
                             fontSize: "13.5px",
                             color: "#344054",
-                            // A fixed cell needs a solid colour so scrolled text does not show through
                             ...(stickySx && {
                               ...stickySx,
                               zIndex: 1,

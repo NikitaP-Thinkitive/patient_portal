@@ -121,7 +121,6 @@ export const mockConversations: Conversation[] = [
   },
 ];
 
-/** Clinic team shown in the New message recipient list. `id` matches an existing conversation id when there is one. */
 export const clinicTeam: ClinicMember[] = [
   { id: "sharma", name: "Anaya Sharma", role: "Nurse", color: "#B01787" },
   {

@@ -9,7 +9,6 @@ const escapePdfText = (text: string) =>
     .replace(/[^\x20-\x7E]/g, "")
     .replace(/([\\()])/g, "\\$1");
 
-/** Builds a small, self-contained PDF and starts a direct browser download. */
 export function downloadVisitSummaryPdf() {
   const lines = [
     ["ALTIMED PATIENT PORTAL", 17, true],

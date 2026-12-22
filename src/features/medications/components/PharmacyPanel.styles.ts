@@ -1,17 +1,28 @@
 import type { Theme } from "@mui/material";
 import type { SystemStyleObject } from "@mui/system";
 export const pharmacyPanelStyles: Record<string, SystemStyleObject<Theme>> = {
-  card: { p: 0, overflow: "hidden" },
+  card: {
+    p: 0,
+    overflow: "hidden",
+  },
+
+  changeButton: {
+    textTransform: "none",
+    color: "#172B4D",
+    borderColor: "#DCE3ED",
+    flexShrink: 0,
+  },
   header: {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "space-between",
+    width: "100%",
+    flex: 1,
+    gap: 2,
     px: 2,
     py: 1.5,
     minHeight: 60,
-    display: "flex",
-    justifyContent: "space-between",
-    alignItems: "center",
     borderBottom: "1px solid #EDF1F6",
-    fontSize: 18,
-    fontWeight: 700,
   },
   body: { p: 2.5, display: "flex", flexDirection: "column", gap: 2 },
   details: { display: "flex", alignItems: "center", gap: 1.2 },

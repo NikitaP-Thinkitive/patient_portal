@@ -10,7 +10,6 @@ export const messagesStyles: Record<string, SystemStyleObject<Theme>> = {
     flexDirection: "column",
   },
   heading: { fontSize: 23, fontWeight: 700, mb: 2 },
-  // Outer Card (Paper): size, border, clipping
   card: {
     height: { xs: "calc(100vh - 170px)", md: "calc(100vh - 150px)" },
     minHeight: 480,
@@ -20,7 +19,6 @@ export const messagesStyles: Record<string, SystemStyleObject<Theme>> = {
     borderRadius: "12px",
     bgcolor: "#fff",
   },
-  // Card's inner content box: the two-pane grid
   cardContent: {
     display: "grid",
     gridTemplateColumns: { xs: "minmax(0,1fr)", md: "340px minmax(0,1fr)" },
@@ -28,7 +26,6 @@ export const messagesStyles: Record<string, SystemStyleObject<Theme>> = {
     minHeight: 0,
   },
 
-  // ---- left pane
   list: {
     minHeight: 0,
     flexDirection: "column",
@@ -127,7 +124,6 @@ export const messagesStyles: Record<string, SystemStyleObject<Theme>> = {
   },
   empty: { p: 3, fontSize: 13, color: "#60718A", textAlign: "center" },
 
-  // ---- right pane
   view: { minHeight: 0, minWidth: 0, flexDirection: "column" },
   viewHead: {
     display: "flex",
@@ -232,7 +228,6 @@ export const messagesStyles: Record<string, SystemStyleObject<Theme>> = {
     textAlign: "center",
   },
 
-  // ---- New message dialog
   dialogPaper: { maxWidth: 520, width: "100%", p: 0.5 },
   dialogActions: { px: 2.5, py: 1.5, borderTop: 0 },
   cancelButton: {

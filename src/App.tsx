@@ -11,6 +11,10 @@ import VaccinesPage from "./features/vaccines/VaccinesPage";
 import DocumentsPage from "./features/documents/DocumentsPage";
 import VisitSummaryPage from "./features/appointments/VisitSummaryPage";
 import MessagesPage from "./features/messages/MessagesPage";
+import OrdersPage from "./features/orders/OrdersPage";
+import BillingPage from "./features/billing/BillingPage";
+import BillingInvoicePage from "./features/billing/BillingInvoicePage";
+import AccountInfoPage from "./features/accountinfo/AccountInfoPage";
 import VitalsPage from "./features/vitals/VitalsPage";
 
 function App() {
@@ -23,6 +27,48 @@ function App() {
             element={<Navigate to="/patient-portal/home" replace />}
           />
           <Route path="/patient-portal/home" element={<HomePage />} />
+
+          <Route path="/patient-portal/account" element={<AccountInfoPage />} />
+
+          <Route
+            path="/patient-portal/settings"
+            element={<AccountInfoPage />}
+          />
+          <Route
+            path="/patient-portal/settings-edit"
+            element={<AccountInfoPage />}
+          />
+
+          <Route
+            path="/patient-portal/settings-coverage"
+            element={<AccountInfoPage />}
+          />
+
+          <Route
+            path="/patient-portal/settings-emergency"
+            element={<AccountInfoPage />}
+          />
+
+          <Route
+            path="/patient-portal/settings-emergency-add"
+            element={<AccountInfoPage />}
+          />
+
+          <Route
+            path="/patient-portal/settings-family"
+            element={<AccountInfoPage />}
+          />
+
+          <Route
+            path="/patient-portal/settings-family-invite"
+            element={<AccountInfoPage />}
+          />
+
+          <Route
+            path="/patient-portal/settings-password"
+            element={<AccountInfoPage />}
+          />
+
           <Route
             path="/patient-portal/appointments"
             element={<AppointmentPage />}
@@ -35,6 +81,10 @@ function App() {
           <Route path="/patient-portal/allergies" element={<AllergiesPage />} />
           <Route
             path="/patient-portal/medications"
+            element={<MedicationsPage />}
+          />
+          <Route
+            path="/patient-portal/medications-refill"
             element={<MedicationsPage />}
           />
           <Route
@@ -52,14 +102,37 @@ function App() {
             element={<VisitSummaryPage />}
           />
           <Route
-            path="/patient-portal/visit-summary-0902.html"
-            element={<VisitSummaryPage />}
-          />
-          <Route
             path="/patient-portal/visit-summary"
             element={<VisitSummaryPage />}
           />
           <Route path="/patient-portal/messages" element={<MessagesPage />} />
+          <Route path="/patient-portal/orders" element={<OrdersPage />} />
+          <Route path="/patient-portal/lab-results" element={<OrdersPage />} />
+          <Route path="/patient-portal/billing" element={<BillingPage />} />
+          <Route
+            path="/patient-portal/documents-upload-card"
+            element={<DocumentsPage />}
+          />
+          <Route
+            path="/patient-portal/billing-invoice-inv-1056"
+            element={<BillingInvoicePage />}
+          />
+          <Route
+            path="/patient-portal/billing-invoice-inv-1055"
+            element={<BillingInvoicePage />}
+          />
+          <Route
+            path="/patient-portal/billing-invoice-inv-1032"
+            element={<BillingInvoicePage />}
+          />
+          <Route
+            path="/patient-portal/billing-invoice-:invoiceId"
+            element={<BillingInvoicePage />}
+          />
+          <Route
+            path="/patient-portal/billing-send"
+            element={<BillingInvoicePage />}
+          />
           <Route path="/patient-portal/vitals" element={<VitalsPage />} />
           <Route path="/patient-portal/*" element={null} />
           <Route

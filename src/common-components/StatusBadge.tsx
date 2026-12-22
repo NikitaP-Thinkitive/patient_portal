@@ -16,9 +16,7 @@ interface StatusBadgeProps {
   status: StatusType;
   label?: string;
   size?: "small" | "medium";
-  /** `outlined` is the compact bordered pill with no dot; the default look is unchanged */
   variant?: "soft" | "outlined";
-  /** A small dot before the text, for the `outlined` look */
   dot?: boolean;
 }
 

@@ -5,7 +5,6 @@ export interface StatusTabOption {
   value: string;
   label: string;
   count?: number;
-  /** Shown before the label */
   icon?: ReactNode;
 }
 

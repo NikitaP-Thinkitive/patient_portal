@@ -18,7 +18,6 @@ import type {
   Attention,
 } from "./home.types";
 
-// Doctor details
 export const mockDoctor: Doctor = {
   id: "DOC001",
   name: "Dr. Amara Okafor",
@@ -26,7 +25,6 @@ export const mockDoctor: Doctor = {
   specialization: "Family Medicine & Urgent Care",
 };
 
-// Patient details
 export const mockPatient = {
   id: "PAT001",
   name: "Marisol Vega",
@@ -34,7 +32,6 @@ export const mockPatient = {
   mrn: "100319",
 };
 
-// Today's appointment
 export const mockTodayVisit = {
   month: "SEP",
   day: "21",
@@ -48,7 +45,6 @@ export const mockTodayVisit = {
   doctorId: "DOC001",
 };
 
-// Upcoming appointments
 export const mockUpcomingVisits: Appointment[] = [
   {
     id: "APT001",
@@ -68,7 +64,6 @@ export const mockUpcomingVisits: Appointment[] = [
   },
 ];
 
-// Lab results
 export const mockLabResults: LabResult[] = [
   {
     id: "LAB001",
@@ -79,7 +74,6 @@ export const mockLabResults: LabResult[] = [
   },
 ];
 
-// Medications
 export const mockMedications: Medication[] = [
   {
     id: "MED001",
@@ -107,7 +101,6 @@ export const mockMedications: Medication[] = [
   },
 ];
 
-// Needs attention
 export const mockAttentionItems: Attention[] = [
   {
     id: "ATT001",
@@ -174,14 +167,12 @@ export const mockAttentionItems: Attention[] = [
   },
 ];
 
-// Allergies
 export const mockAllergies: Allergy[] = [
   { id: "ALG001", name: "Penicillin", reaction: "Hives" },
   { id: "ALG002", name: "Latex", reaction: "Skin rash" },
   { id: "ALG003", name: "Sulfa drugs", reaction: "Rash" },
 ];
 
-// Quick information
 export const mockHomeSummary = {
   upcomingVisitCount: 2,
   resultCount: 1,
