@@ -2,7 +2,6 @@ import {
   PieChart as RechartsPieChart,
   Pie,
   Cell,
-  Tooltip,
   Legend,
   ResponsiveContainer,
 } from "recharts";
@@ -26,7 +25,6 @@ export function PieChart({
   innerRadius = 0,
   outerRadius = 100,
   showLegend = true,
-  showTooltip = true,
   showLabels = false,
   bare = false,
   paddingAngle = 2,
@@ -102,7 +100,6 @@ export function PieChart({
                 ))}
               </Pie>
 
-              {showTooltip && <Tooltip />}
               {showLegend && <Legend />}
             </RechartsPieChart>
           </ResponsiveContainer>

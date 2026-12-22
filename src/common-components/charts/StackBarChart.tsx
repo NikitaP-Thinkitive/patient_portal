@@ -4,7 +4,6 @@ import {
   CartesianGrid,
   Legend,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
@@ -31,7 +30,6 @@ const StackedBarChart = ({
   horizontal = false,
   showLegend = true,
   showGrid = true,
-  showTooltip = true,
   showTotal = false,
   showYAxis = true,
   yDomain,
@@ -161,16 +159,6 @@ const StackedBarChart = ({
                 </>
               )}
 
-              {showTooltip && (
-                <Tooltip
-                  contentStyle={{
-                    borderRadius: "8px",
-                    border: "1px solid #E5E7EB",
-                    fontSize: "13px",
-                  }}
-                  cursor={{ fill: "#F3F4F6" }}
-                />
-              )}
 
               {showLegend && (
                 <Legend

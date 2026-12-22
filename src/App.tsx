@@ -15,6 +15,7 @@ import OrdersPage from "./features/orders/OrdersPage";
 import BillingPage from "./features/billing/BillingPage";
 import BillingInvoicePage from "./features/billing/BillingInvoicePage";
 import AccountInfoPage from "./features/accountinfo/AccountInfoPage";
+import VitalsPage from "./features/vitals/VitalsPage";
 
 function App() {
   return (
@@ -132,6 +133,7 @@ function App() {
             path="/patient-portal/billing-send"
             element={<BillingInvoicePage />}
           />
+          <Route path="/patient-portal/vitals" element={<VitalsPage />} />
           <Route path="/patient-portal/*" element={null} />
           <Route
             path="*"
