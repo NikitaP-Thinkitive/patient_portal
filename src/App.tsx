@@ -10,6 +10,7 @@ import PatientHistoryPage from "./features/patienthistory/PatientHistoryPage";
 import VaccinesPage from "./features/vaccines/VaccinesPage";
 import DocumentsPage from "./features/documents/DocumentsPage";
 import VisitSummaryPage from "./features/appointments/VisitSummaryPage";
+import MessagesPage from "./features/messages/MessagesPage";
 
 function App() {
   return (
@@ -57,6 +58,7 @@ function App() {
             path="/patient-portal/visit-summary"
             element={<VisitSummaryPage />}
           />
+          <Route path="/patient-portal/messages" element={<MessagesPage />} />
           <Route path="/patient-portal/*" element={null} />
           <Route
             path="*"
