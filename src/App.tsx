@@ -4,6 +4,12 @@ import HomePage from "./features/homes/HomePage";
 import AppointmentPage from "./features/appointments/AppointmentPage";
 import VideoVisitPage from "./features/appointments/VideoVisitPage";
 import PreCheckInPage from "./features/appointments/PreCheckInPage";
+import AllergiesPage from "./features/allergies/AllergiesPage";
+import MedicationsPage from "./features/medications/MedicationsPage";
+import PatientHistoryPage from "./features/patienthistory/PatientHistoryPage";
+import VaccinesPage from "./features/vaccines/VaccinesPage";
+import DocumentsPage from "./features/documents/DocumentsPage";
+import VisitSummaryPage from "./features/appointments/VisitSummaryPage";
 import MessagesPage from "./features/messages/MessagesPage";
 
 function App() {
@@ -25,6 +31,33 @@ function App() {
             element={<VideoVisitPage />}
           />
           <Route path="/patient-portal/check-in" element={<PreCheckInPage />} />
+          <Route path="/patient-portal/allergies" element={<AllergiesPage />} />
+          <Route
+            path="/patient-portal/medications"
+            element={<MedicationsPage />}
+          />
+          <Route
+            path="/patient-portal/history"
+            element={<PatientHistoryPage />}
+          />
+          <Route
+            path="/patient-portal/patient-history"
+            element={<PatientHistoryPage />}
+          />
+          <Route path="/patient-portal/vaccines" element={<VaccinesPage />} />
+          <Route path="/patient-portal/documents" element={<DocumentsPage />} />
+          <Route
+            path="/patient-portal/visit-summary-0902"
+            element={<VisitSummaryPage />}
+          />
+          <Route
+            path="/patient-portal/visit-summary-0902.html"
+            element={<VisitSummaryPage />}
+          />
+          <Route
+            path="/patient-portal/visit-summary"
+            element={<VisitSummaryPage />}
+          />
           <Route path="/patient-portal/messages" element={<MessagesPage />} />
           <Route path="/patient-portal/*" element={null} />
           <Route

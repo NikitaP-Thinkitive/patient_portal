@@ -2,7 +2,12 @@ import { useState } from "react";
 import { Box, Button, Typography } from "@mui/material";
 import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
-import { rescheduleStyles as styles } from "./RescheduleDrawer.styles";
+import { rescheduleStyles as styles } from "./style.styles";
+import {
+  appointmentMonths,
+  calendarDaysForMonth,
+  rescheduleTimeOptions,
+} from "../appointments.mockData";
 
 export function RescheduleDrawer({
   open,
@@ -18,10 +23,7 @@ export function RescheduleDrawer({
   const [day, setDay] = useState<number | null>(null);
   const [time, setTime] = useState("");
   const [month, setMonth] = useState(0);
-  const days =
-    month === 0
-      ? Array.from({ length: 30 }, (_, i) => i + 1)
-      : Array.from({ length: 31 }, (_, i) => i + 1);
+  const days = calendarDaysForMonth(month);
   return (
     <CommonDrawer
       open={open}
@@ -71,7 +73,7 @@ export function RescheduleDrawer({
               justifyContent: "space-between",
             }}
           >
-            <b>{month === 0 ? "September 2026" : "October 2026"}</b>
+            <b>{appointmentMonths[month]}</b>
             <Box>
               <Button
                 size="small"
@@ -132,16 +134,7 @@ export function RescheduleDrawer({
           </Typography>
           {day ? (
             <Box sx={styles.times}>
-              {[
-                "9:00 AM",
-                "10:00 AM",
-                "11:00 AM",
-                "12:00 PM",
-                "1:00 PM",
-                "2:00 PM",
-                "3:00 PM",
-                "4:00 PM",
-              ].map((t) => (
+              {rescheduleTimeOptions.map((t) => (
                 <Button
                   key={t}
                   variant={time === t ? "contained" : "outlined"}

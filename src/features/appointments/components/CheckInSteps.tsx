@@ -1,6 +1,6 @@
 import { Box } from "@mui/material";
 import { Check } from "lucide-react";
-import { checkInStepsStyles as styles } from "./CheckInSteps.styles";
+import { checkInStepsStyles as styles } from "./style.styles";
 
 export function CheckInSteps({ current }: { current: 1 | 2 | 3 }) {
   return (

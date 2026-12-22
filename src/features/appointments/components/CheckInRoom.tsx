@@ -1,7 +1,8 @@
 import { Box, Button, Typography } from "@mui/material";
 import { CheckCircle2, RefreshCw } from "lucide-react";
 import { Card } from "../../../common-components/forms/Card";
-import { roomStyles as styles } from "./CheckInRoom.styles";
+import { roomStyles as styles } from "./style.styles";
+import { visitFlowMock as visit } from "../appointments.mockData";
 
 export function CheckInRoom() {
   return (
@@ -20,18 +21,18 @@ export function CheckInRoom() {
               Your visit is marked Arrived
             </Typography>
             <Typography sx={{ fontSize: 13 }}>
-              At 2:21 PM — you tapped I’m here
+              At {visit.arrivalTime} — you tapped I’m here
             </Typography>
           </Box>
         </Box>
         <Box sx={styles.queue}>
-          <Box sx={styles.number}>2</Box>
+          <Box sx={styles.number}>{visit.queuePosition}</Box>
           <Box>
             <Typography sx={{ fontSize: 18, fontWeight: 700 }}>
-              You’re 2nd in line for Dr. Daniel Reyes
+              You’re {visit.queuePosition}nd in line for {visit.provider}
             </Typography>
             <Typography sx={{ color: "#52627A", fontSize: 13 }}>
-              About 10 min · updated 2:21 PM
+              {visit.queueWait}
             </Typography>
           </Box>
         </Box>

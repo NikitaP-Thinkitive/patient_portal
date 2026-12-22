@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { Box, Typography } from "@mui/material";
 import { ChevronRight } from "lucide-react";
-import { homeStyles } from "../homeStyles";
+import { homeStyles } from "../home.styles";
 
 export function VisitListRow({
   month,

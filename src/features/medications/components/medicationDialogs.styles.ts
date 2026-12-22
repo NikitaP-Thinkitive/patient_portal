@@ -1,0 +1,83 @@
+import type { Theme } from "@mui/material";
+import type { SystemStyleObject } from "@mui/system";
+export const medicationDialogStyles: Record<
+  string,
+  SystemStyleObject<Theme>
+> = {
+  tabs: {
+    mb: 1.5,
+    p: "3px",
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    border: "1px solid #DCE3ED",
+    borderRadius: 2,
+    bgcolor: "#F1F5F9",
+  },
+  activeTab: {
+    minHeight: 36,
+    border: "1px solid #E1E7EF",
+    borderRadius: 1.5,
+    bgcolor: "#fff",
+    color: "#4267B2",
+    fontWeight: 700,
+    textTransform: "none",
+  },
+  inactiveTab: {
+    minHeight: 36,
+    borderRadius: 1.5,
+    color: "#40516A",
+    textTransform: "none",
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 1.5,
+    "@media (max-width: 520px)": { gridTemplateColumns: "1fr" },
+  },
+  field: {
+    minWidth: 0,
+    "& .MuiOutlinedInput-root": { borderRadius: 1.5, fontSize: 13 },
+  },
+  label: {
+    display: "block",
+    mb: 0.5,
+    color: "#52627A",
+    fontSize: 12,
+    fontWeight: 600,
+  },
+  full: { gridColumn: "1 / -1" },
+  sectionLabel: {
+    mb: 1,
+    color: "#52627A",
+    fontSize: 11,
+    fontWeight: 800,
+    letterSpacing: 1,
+  },
+  option: {
+    width: "100%",
+    mb: 1,
+    p: 1.3,
+    display: "flex",
+    alignItems: "center",
+    gap: 1,
+    textAlign: "left",
+    border: "1px solid #DCE3ED",
+    borderRadius: 2,
+    bgcolor: "#fff",
+    cursor: "pointer",
+    "&.selected": { borderColor: "#4267B2", bgcolor: "#EDF6FF" },
+  },
+  pharmacyOption: {
+    width: "100%",
+    mb: 0.8,
+    p: 1.2,
+    display: "flex",
+    alignItems: "center",
+    textAlign: "left",
+    border: "1px solid #DCE3ED",
+    borderRadius: 2,
+    bgcolor: "#fff",
+    cursor: "pointer",
+    "&.selected": { borderColor: "#4267B2", bgcolor: "#EDF6FF" },
+  },
+};

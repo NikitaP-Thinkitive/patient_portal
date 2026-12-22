@@ -21,7 +21,7 @@ import { Avatar } from "../../common-components/Avatar/Avatar";
 import { BookingDrawer } from "./components/BookingDrawer";
 import { AttentionItem, VisitListRow } from "./components/HomeRows";
 
-import { homeStyles } from "./homeStyles";
+import { homeStyles } from "./home.styles";
 
 import {
   mockPatient,

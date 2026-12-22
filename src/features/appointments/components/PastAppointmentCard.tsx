@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 import { Card } from "../../../common-components/forms/Card";
 import { StatusBadge } from "../../../common-components/StatusBadge";
-import { pastCardStyles as styles } from "./PastAppointmentCard.styles";
+import { pastCardStyles as styles } from "./style.styles";
 
 export type PastAppointment = {
   month: string;
@@ -32,9 +32,11 @@ export type PastAppointment = {
 export function PastAppointmentCard({
   appointment,
   onBookAgain,
+  onSummary,
 }: {
   appointment: PastAppointment;
   onBookAgain: () => void;
+  onSummary: () => void;
 }) {
   const a = appointment;
   const label =
@@ -108,6 +110,7 @@ export function PastAppointmentCard({
               variant="outlined"
               startIcon={<FileText size={15} />}
               sx={styles.button}
+              onClick={onSummary}
             >
               Summary
             </Button>
