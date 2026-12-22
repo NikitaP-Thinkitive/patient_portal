@@ -1,33 +1,32 @@
-import { Box, CircularProgress, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 
 import { VitalSection } from "./components/VitalSection";
 import { VitalsSummaryStrip } from "./components/VitalsSummaryStrip";
-import { useVitals } from "./useVitals";
 import { VITAL_CONFIGS } from "./vitals.config";
+import { mockHeightCm, mockVitalReadings } from "./vitals.mock";
 import { vitalsStyles } from "./vitals.styles";
+import type { VitalsData } from "./vitals.types";
+import { sortByDate } from "./vitals.utils";
+
+const readings = sortByDate(mockVitalReadings);
+
+const data: VitalsData | null =
+  readings.length === 0
+    ? null
+    : {
+        readings,
+        latest: readings[readings.length - 1],
+        heightCm: mockHeightCm,
+      };
 
 export default function VitalsPage() {
-  const { data, isLoading, isError } = useVitals();
-
   return (
     <Box sx={vitalsStyles.page}>
       <Typography component="h1" sx={vitalsStyles.title}>
         Vitals
       </Typography>
 
-      {isLoading && (
-        <Box sx={vitalsStyles.state}>
-          <CircularProgress size={28} aria-label="Loading vitals" />
-        </Box>
-      )}
-
-      {isError && (
-        <Typography sx={vitalsStyles.state} role="alert">
-          We couldn’t load your vitals. Please try again.
-        </Typography>
-      )}
-
-      {!isLoading && !isError && !data && (
+      {!data && (
         <Typography sx={vitalsStyles.state}>
           No vitals have been recorded yet.
         </Typography>

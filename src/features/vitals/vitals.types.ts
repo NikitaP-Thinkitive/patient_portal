@@ -34,6 +34,14 @@ export type VitalKey =
   | "temperature"
   | "oxygen";
 
+/** Everything the vitals page shows. */
+export interface VitalsData {
+  /** Oldest -> newest */
+  readings: VitalReading[];
+  latest: VitalReading;
+  heightCm: number;
+}
+
 /** One line on a chart (blood pressure has two, the rest have one). */
 export interface VitalSeries {
   field: VitalField;

@@ -1,9 +1,9 @@
 import { Box, Typography } from "@mui/material";
 
 import { Card } from "../../../common-components/forms/Card";
-import type { VitalsData } from "../useVitals";
 import { formatLongDate, formatValue } from "../vitals.utils";
 import { vitalsStyles } from "../vitals.styles";
+import type { VitalsData } from "../vitals.types";
 
 interface VitalsSummaryStripProps {
   data: VitalsData;
