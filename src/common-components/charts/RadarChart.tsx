@@ -48,6 +48,7 @@ export const RadarChart = ({
           />
           {radarKeys.map((key, index) => (
             <Radar
+              activeDot={false}
               key={key}
               dataKey={key}
               stroke={colors[index % colors.length]}
