@@ -140,7 +140,6 @@ export function AreaChart({
     </ResponsiveContainer>
   );
 
-  // Only the chart: no card frame, title or "no data" box
   if (bare) {
     return <div style={{ width: "100%", height }}>{chart}</div>;
   }

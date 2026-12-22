@@ -66,7 +66,7 @@ export default function AccountInfoPage() {
     <Box sx={s.page}>
       <Typography sx={s.heading}>Account Info</Typography>
 
-      {/* Account information tabs */}
+     
       <Box sx={s.tabs}>
         <StatusTabs
           value={tab}
@@ -75,7 +75,7 @@ export default function AccountInfoPage() {
         />
       </Box>
 
-      {/* Personal details */}
+     
       {tab === "personal" && (
         <PersonalDetailsPage
           editing={edit}
@@ -84,14 +84,14 @@ export default function AccountInfoPage() {
         />
       )}
 
-      {/* Coverage */}
+ 
       {tab === "coverage" && (
         <CoveragePage
           onUpload={() => go("/patient-portal/documents-upload-card")}
         />
       )}
 
-      {/* Emergency contacts */}
+     
       {tab === "emergency" && (
         <EmergencyContactsPage
           addOpen={emergencyAdd}
@@ -103,17 +103,17 @@ export default function AccountInfoPage() {
         />
       )}
 
-      {/* Family access */}
+    
       {tab === "family" && (
         <FamilyAccessPage
           onInvite={() => go("/patient-portal/settings-family-invite")}
         />
       )}
 
-      {/* Password */}
+  
       {tab === "password" && <PasswordPage />}
 
-      {/* Invite caregiver drawer */}
+     
       <InviteCaregiverDrawer
         open={invite}
         onClose={closeInvite}
@@ -123,7 +123,7 @@ export default function AccountInfoPage() {
         }}
       />
 
-      {/* Notification */}
+   
       <Snackbar
         open={Boolean(toast)}
         autoHideDuration={3500}
