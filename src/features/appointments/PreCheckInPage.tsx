@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   Box,
-  Button,
   FormControlLabel,
   Radio,
   RadioGroup,
@@ -19,6 +18,7 @@ import { CheckInSteps } from "./components/CheckInSteps";
 import { TodayVisitSummary } from "./components/TodayVisitSummary";
 import { precheckStyles as styles } from "./appointments.styles";
 import { preCheckInQuestions, visitFlowMock } from "./appointments.mockData";
+import { Buttons as Button } from "../../common-components/buttons/Buttons";
 
 export default function PreCheckInPage() {
   const navigate = useNavigate();

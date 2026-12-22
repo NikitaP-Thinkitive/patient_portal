@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Box, Button, Snackbar, Typography } from "@mui/material";
+import { Box, Snackbar, Typography } from "@mui/material";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Clock3, Plus } from "lucide-react";
 import { Card } from "../../common-components/forms/Card";
@@ -21,6 +21,7 @@ import {
 } from "./medications.mockData";
 import type { Medication, PastMedication, Pharmacy } from "./medications.types";
 import { medicationStyles as styles } from "./medications.styles";
+import { Buttons } from "../../common-components/buttons/Buttons";
 
 type MedicationTab = "active" | "past" | "pharmacy";
 
@@ -135,14 +136,14 @@ export default function MedicationsPage() {
             </Box>
           )}
           {tab === "active" && (
-            <Button
+            <Buttons
               variant="contained"
               startIcon={<Plus size={16} />}
               onClick={() => setAddOpen(true)}
               sx={styles.addButton}
             >
               Add medication
-            </Button>
+            </Buttons>
           )}
         </Box>
         {tab === "active" && (

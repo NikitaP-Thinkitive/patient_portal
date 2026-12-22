@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Plus } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Card } from "../../common-components/forms/Card";
@@ -10,6 +10,7 @@ import type { DocumentRecord } from "./documents.types";
 import { getDocumentColumns } from "./documents.columns";
 import { UploadDocumentDrawer } from "./components/UploadDocumentDrawer";
 import { documentsStyles as styles } from "./documents.styles";
+import { Buttons } from "../../common-components/buttons/Buttons";
 export default function DocumentsPage() {
   const [documents, setDocuments] = useState(documentsData);
   const [search, setSearch] = useState("");
@@ -68,14 +69,14 @@ export default function DocumentsPage() {
             onChange={setSearch}
             placeholder="Search documents"
           />
-          <Button
+          <Buttons
             variant="contained"
             startIcon={<Plus size={16} />}
             onClick={() => setOpen(true)}
             sx={styles.addButton}
           >
             Upload document
-          </Button>
+          </Buttons>
         </Box>
         <Box sx={{ flex: 1, minHeight: 0 }}>
           <ReusableTable

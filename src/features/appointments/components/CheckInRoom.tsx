@@ -1,8 +1,9 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { CheckCircle2, RefreshCw } from "lucide-react";
 import { Card } from "../../../common-components/forms/Card";
 import { roomStyles as styles } from "./style.styles";
 import { visitFlowMock as visit } from "../appointments.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function CheckInRoom() {
   return (
@@ -42,12 +43,12 @@ export function CheckInRoom() {
         </Typography>
       </Box>
       <Box sx={styles.footer}>
-        <Button
+        <Buttons
           startIcon={<RefreshCw size={15} />}
           sx={{ textTransform: "none", color: "#172B4D" }}
         >
           Refresh
-        </Button>
+        </Buttons>
       </Box>
     </Card>
   );

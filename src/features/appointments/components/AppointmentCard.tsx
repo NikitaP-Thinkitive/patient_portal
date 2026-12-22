@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import {
   Bell,
   CalendarDays,
@@ -11,6 +11,8 @@ import {
 import { Card } from "../../../common-components/forms/Card";
 import { StatusBadge } from "../../../common-components/StatusBadge";
 import { appointmentStyles as styles } from "../appointments.styles";
+import { Buttons  as Button  } from "../../../common-components/buttons/Buttons";
+
 
 type Appointment = {
   month: string;

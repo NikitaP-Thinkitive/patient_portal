@@ -1,9 +1,10 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import { Info, MapPin, Pill } from "lucide-react";
 
 import { Card } from "../../../common-components/forms/Card";
 import type { Pharmacy } from "../medications.types";
 import { pharmacyPanelStyles as styles } from "./PharmacyPanel.styles";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export function PharmacyPanel({
   pharmacy,
@@ -19,13 +20,13 @@ export function PharmacyPanel({
       title={<Box sx={{ pt: 2, pl: 2 }}>Your pharmacy</Box>}
       actions={
         <Box sx={{ pt: 1.5, pr: 1.5 }}>
-          <Button
+          <Buttons
             variant="outlined"
             onClick={onChange}
             sx={styles.changeButton}
           >
             Change pharmacy
-          </Button>
+          </Buttons>
         </Box>
       }
     >

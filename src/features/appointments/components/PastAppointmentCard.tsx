@@ -1,4 +1,4 @@
-import { Box, Button, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import {
   AlertTriangle,
   CalendarDays,
@@ -12,6 +12,7 @@ import {
 import { Card } from "../../../common-components/forms/Card";
 import { StatusBadge } from "../../../common-components/StatusBadge";
 import { pastCardStyles as styles } from "./style.styles";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 
 export type PastAppointment = {
   month: string;
@@ -106,23 +107,23 @@ export function PastAppointmentCard({
         </Box>
         <Box sx={styles.actions}>
           {a.outcome === "completed" && (
-            <Button
+            <Buttons
               variant="outlined"
               startIcon={<FileText size={15} />}
               sx={styles.button}
               onClick={onSummary}
             >
               Summary
-            </Button>
+            </Buttons>
           )}
-          <Button
+          <Buttons
             variant="outlined"
             startIcon={<RefreshCw size={15} />}
             onClick={onBookAgain}
             sx={styles.button}
           >
             Book again
-          </Button>
+          </Buttons>
         </Box>
       </Box>
       {a.outcome === "cancelled" && (

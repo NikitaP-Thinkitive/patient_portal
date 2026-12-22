@@ -92,6 +92,33 @@ export const documentsStyles: Record<string, SystemStyleObject<Theme>> = {
     "& .MuiInputBase-input": { py: 0.75, fontSize: 13 },
     "& .MuiInputLabel-root": { fontSize: 12 },
   },
+  uploadSectionLabel: {
+    fontSize: 11,
+    fontWeight: 800,
+    color: "#52627A",
+    letterSpacing: 0.5,
+    mb: 1,
+  },
+  coverageOptions: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 1,
+    mb: 2,
+    "@media(max-width:520px)": { gridTemplateColumns: "1fr" },
+  },
+  coverageOption: {
+    m: 0,
+    px: 1,
+    border: "1px solid",
+    borderRadius: 1.5,
+    fontSize: 13,
+  },
+  coverageForm: {
+    display: "grid",
+    gridTemplateColumns: "1fr 1fr",
+    gap: 1.5,
+    "@media(max-width:520px)": { gridTemplateColumns: "1fr" },
+  },
   formGrid: {
     display: "grid",
     gridTemplateColumns: "1fr 1fr",

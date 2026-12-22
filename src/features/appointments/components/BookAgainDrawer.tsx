@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Box, Button, MenuItem, Typography } from "@mui/material";
+import { Box, MenuItem, Typography } from "@mui/material";
 import { TextFields as TextField } from "../../../common-components/forms/TextFields";
 import { Clock3, RefreshCw } from "lucide-react";
 import { CommonDrawer } from "../../../common-components/CommonDrawer";
@@ -10,6 +10,7 @@ import {
   rebookTimeOptions as slots,
   visitFlowMock,
 } from "../appointments.mockData";
+import { Buttons } from "../../../common-components/buttons/Buttons";
 export function BookAgainDrawer({
   open,
   appointment,
@@ -42,14 +43,14 @@ export function BookAgainDrawer({
           <Box sx={styles.footer}>
             Still needed: {!day ? "a date" : !time ? "a time" : "✓ selected"}
           </Box>
-          <Button
+          <Buttons
             onClick={close}
             variant="outlined"
             sx={{ textTransform: "none" }}
           >
             Cancel
-          </Button>
-          <Button
+          </Buttons>
+          <Buttons
             onClick={() => {
               onBook();
               close();
@@ -59,7 +60,7 @@ export function BookAgainDrawer({
             sx={{ textTransform: "none", bgcolor: "#4267B2" }}
           >
             Book appointment
-          </Button>
+          </Buttons>
         </>
       }
     >
@@ -166,7 +167,7 @@ export function BookAgainDrawer({
             </Typography>
             <Box sx={styles.dayGrid}>
               {days.map((value) => (
-                <Button
+                <Buttons
                   key={value}
                   variant={day === value ? "contained" : "text"}
                   onClick={() => {
@@ -179,7 +180,7 @@ export function BookAgainDrawer({
                   }}
                 >
                   {value}
-                </Button>
+                </Buttons>
               ))}
             </Box>
             <Typography sx={{ ...styles.section, mt: 2 }}>
@@ -187,7 +188,7 @@ export function BookAgainDrawer({
             </Typography>
             <Box sx={styles.slotGrid}>
               {slots.map((value) => (
-                <Button
+                <Buttons
                   key={value}
                   variant={time === value ? "contained" : "outlined"}
                   onClick={() => setTime(value)}
@@ -197,7 +198,7 @@ export function BookAgainDrawer({
                   }}
                 >
                   {value}
-                </Button>
+                </Buttons>
               ))}
             </Box>
           </Box>
