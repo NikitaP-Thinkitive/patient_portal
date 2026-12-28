@@ -2,6 +2,8 @@ import { Children, type ReactNode } from 'react';
 import { Box, Paper, Stack, Typography, type SxProps, type Theme } from '@mui/material';
 import { Link as RouterLink } from 'react-router-dom';
 
+import { FONT_SIZES, FONT_WEIGHTS } from '../../constants/typography';
+
 const TONES = {
   success: { edge: '#12B76A', text: '#067647' },
   warning: { edge: '#F79009', text: '#B54708' },
@@ -33,6 +35,7 @@ export interface CardProps {
   to?: string;
   /** Router state passed along with the link */
   state?: unknown;
+  large?: boolean;
   /** Optional sizing for statistic cards in a card row */
   statSx?: SxProps<Theme>;
 }
@@ -65,6 +68,12 @@ const statStyles = {
   note: { mt: 0.25, fontSize: 12, lineHeight: 1.25, color: '#344054' },
 };
 
+const largeStatStyles = {
+  label: { fontSize: FONT_SIZES.micro, fontWeight: FONT_WEIGHTS.semibold },
+  value: { mt: 1, fontSize: FONT_SIZES.kpi, lineHeight: 1, fontWeight: FONT_WEIGHTS.semibold },
+  note: { mt: 0.5, fontSize: FONT_SIZES.small },
+};
+
 export const Card = ({
   title,
   description,
@@ -75,6 +84,7 @@ export const Card = ({
   stat,
   to,
   state,
+  large,
   statSx,
 }: CardProps) => {
   const tone = stat?.tone ? TONES[stat.tone] : undefined;
@@ -127,10 +137,18 @@ export const Card = ({
         <>
           <Box sx={statStyles.heading}>
             {stat.icon}
-            <Typography sx={statStyles.label}>{stat.label}</Typography>
+            <Typography sx={[statStyles.label, large ? largeStatStyles.label : {}]}>
+              {stat.label}
+            </Typography>
           </Box>
           {stat.value !== undefined && (
-            <Typography sx={[statStyles.value, tone ? { color: tone.text } : {}]}>
+            <Typography
+              sx={[
+                statStyles.value,
+                large ? largeStatStyles.value : {},
+                tone ? { color: tone.text } : {},
+              ]}
+            >
               {stat.value}
               {stat.suffix && (
                 <Box component="span" sx={statStyles.suffix}>
@@ -154,7 +172,11 @@ export const Card = ({
         </Box>
       )}
 
-      {stat?.note && <Typography sx={statStyles.note}>{stat.note}</Typography>}
+      {stat?.note && (
+        <Typography sx={[statStyles.note, large ? largeStatStyles.note : {}]}>
+          {stat.note}
+        </Typography>
+      )}
     </Paper>
   );
 };
@@ -163,11 +185,12 @@ interface CardRowProps {
   items: (CardStat & Pick<CardProps, 'to' | 'state'>)[];
   /** Custom cards placed before the items */
   children?: ReactNode;
+  large?: boolean;
   cardSx?: SxProps<Theme>;
 }
 
 /** One row of number cards, such as the top of a dashboard or report */
-export const CardRow = ({ items, children, cardSx }: CardRowProps) => {
+export const CardRow = ({ items, children, large, cardSx }: CardRowProps) => {
   const columns = items.length + Children.count(children);
 
   return (
@@ -184,7 +207,7 @@ export const CardRow = ({ items, children, cardSx }: CardRowProps) => {
     >
       {children}
       {items.map(({ to, state, ...stat }) => (
-        <Card key={stat.label} stat={stat} to={to} state={state} statSx={cardSx} />
+        <Card key={stat.label} stat={stat} to={to} state={state} large={large} statSx={cardSx} />
       ))}
     </Box>
   );
